@@ -5,7 +5,7 @@ s.set_sid_mode(s.SIDM_LAHIRI)
 flags=s.FLG_MOSEPH|s.FLG_SIDEREAL|s.FLG_SPEED
 ids=[s.JUPITER,s.SATURN,s.URANUS,s.NEPTUNE,s.PLUTO,s.MEAN_NODE,s.MEAN_NODE]
 start=s.julday(1865,1,1,0)
-end=s.julday(2501,1,1,0)
+end=s.julday(2081,1,1,0)
 def pos(t,p):
     a=s.calc_ut(t,ids[p],flags)[0]
     return ((a[0]+(180 if p==6 else 0))%360,a[3])
