@@ -19,33 +19,6 @@ header,main,footer{max-width:none;width:100%;padding:20px 2vw}.atlas-wrap{overfl
 #natal details{margin:12px 0}
 @media(max-width:990px){.birthLayout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:550px){.rasiCell{font-size:11px;padding:5px 3px}.rasiCell b{font-size:11px}.rasiCenter{font-size:12px}.rasi{grid-template-rows:repeat(4,minmax(88px,1fr))}#natal td,#natal th{padding:8px 3px;font-size:12px}}
-.links{max-width:1150px;margin:0 auto;padding:12px 0}
-.yearRail{display:flex;gap:6px;align-items:stretch;margin:14px 0 24px}
-.yearRail button{flex:1;padding:10px 3px;background:#121418;font-size:20px;min-width:0}
-.yearRail button:first-child,.yearRail button:last-child{flex:0 0 32px}
-.yearRail small,.originRow small{display:block;font-size:12px;margin-top:4px}
-.yearRail .active,.returnBand button[aria-pressed=true]{background:#382f20;border-color:#edc986}
-.linkBoard{display:grid;grid-template-columns:minmax(0,1fr) 150px;align-items:center;margin:18px 0 24px}
-.originRow{display:grid;grid-template-columns:150px 1fr;align-items:center;padding:14px;background:#111418;border:1px solid #30363c;border-radius:9px;margin:8px 26px 8px 0;position:relative}
-.originRow strong{font-size:22px}.originRow small{overflow-wrap:anywhere}
-.returnBand{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:4px 0}
-.returnBand b{width:115px}.returnBand button{font-size:15px;padding:7px 10px;background:#191e25}
-.links .coincide{color:#f3d08b;border-color:#b9975f}
-.yearHub{border:1px solid #967644;background:#201d16;border-radius:10px;display:grid;place-content:center;text-align:center;padding:20px 0}
-.yearHub strong{font:36px Georgia;color:#f3d08b}.yearHub span{font-size:13px}
-.originRow:after{content:'';position:absolute;top:50%;left:100%;width:27px;border-top:1px solid #b59967}
-.linkBoard>div:first-child{border-right:1px solid #b59967}
-@media(max-width:720px){.linkBoard{grid-template-columns:1fr}.yearHub{grid-row:1;padding:8px;display:flex;align-items:center;gap:12px}.originRow{grid-template-columns:85px 1fr;margin:6px 12px 6px 0;padding:9px}.originRow:after{width:13px}.returnBand b{width:100%}.returnBand button{font-size:13px;padding:7px}.originRow small{font-size:11px}.links .cycleBar select{max-width:100%}}
-.netLegend{display:grid;grid-template-columns:24% 52% 24%;text-align:center;letter-spacing:.1em;text-transform:uppercase;font-size:12px;color:#b6c1d2;padding-top:15px;background:#10151e;border-radius:15px 15px 0 0}
-.net{position:relative;background:radial-gradient(ellipse at center,#1a2432,#10151e 73%);border-radius:0 0 15px 15px}
-.net svg{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
-.net button{position:absolute;transform:translate(-50%,-50%);border:1.5px solid #7b889a;border-radius:50%;width:68px;height:68px;padding:0;font-size:19px;background:#0d1118;color:#fff;transition:opacity .15s}
-.net .target{width:94px;height:94px;background:#f3eddf;color:#151a21;font-size:25px;border:0}
-.net .planet{display:grid;place-content:center;gap:2px;border-radius:15px;width:154px;min-height:0;height:58px;font-size:17px;border-color:var(--tone);color:var(--tone)}
-.net .planet small{font-size:12px}.net button:hover,.net button[aria-pressed=true]{outline:2px solid #fff;outline-offset:3px}
-.netList{display:grid;grid-template-columns:repeat(auto-fit,minmax(146px,1fr));gap:8px;margin-bottom:12px}
-.netList button{text-align:left;display:grid;gap:4px;padding:11px;background:#10151e;font-size:15px}.netList strong{font-size:17px}
-@media(max-width:600px){.net .planet{width:106px;font-size:13px}.net button,.net .target{width:56px;height:56px;font-size:15px}.netLegend{font-size:10px;letter-spacing:0}.netList{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tp{background:#111823;border:1px solid #293649;border-radius:16px;padding:16px;margin-top:12px}
 .tpPlanets{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
 .tpPlanets button{background:#0b111a;font-weight:600;font-size:16px}
@@ -84,10 +57,9 @@ let p=el('div',undefined,'panel');p.append(el('h2','Generational Connection Map'
 for(let i=0;i<12;i++){let parent=el('details',undefined,'lineage-parent');parent.open=state['map-open-'+i]??(i===g);parent.ontoggle=()=>save('map-open-'+i,parent.open);parents.push(parent);let title=el('summary');title.append(el('strong',gn(i)),el('small',(1865+i*18)+'–'+(1882+i*18)+' · Origin January 1, '+(1865+i*18)));parent.append(title);let branch=el('div',undefined,'lineage-branches');let original=el('details',undefined,'lineage-child');let os=el('summary','Generation '+(i+1)+'.1 · Original reference');original.append(os);let ob=el('div',undefined,'lineage-content');ob.append(el('p','January 1, '+(1865+i*18)+' · 00:00 UTC'));let btn=el('button','Open original planetary chart');btn.onclick=()=>{g=i;tab='Atlas';render()};ob.append(btn);[1,5,6].forEach(j=>{let d=data(i,j);ob.append(el('p',planets[j][0]+' '+planets[j][1]+' · '+d[0]+' · '+d[1].split(' · ').filter(x=>!x.includes('°')).join(' · ')))});original.append(ob);branch.append(original);
 let ev=returnEvents[i]||[];ev.forEach((e,j)=>{let id=(i+1)+'.'+(j+2),child=el('details',undefined,'lineage-child '+(e[1]==='N'?'node-branch':e[1]==='M'?'same-branch':'saturn-branch'));let s=el('summary');s.append(el('strong','Generation '+id),el('span',(e[1]==='N'?'☊☋ Build / Birth — opposite return':e[1]==='M'?'☊☋ Build / Birth — same-node return':e[1]==='R'?'♄ Womb — retrograde conjunction':'♄ Womb — direct conjunction')+' · '+(['N','M'].includes(e[1])?(e[3]%3===0?'Major nodal milestone ':'Mini-subdivision '):'Saturn cycle ')+e[3]),el('small',fmt(e[0])));child.append(s);let body=el('div',undefined,'lineage-content');body.append(el('p','Origin: '+gn(i)),el('p','Occurs during: '+gn(Math.floor((Number(e[0].slice(0,4))-1865)/18))+' (chronological reference only)','muted'));let grid=el('div',undefined,'lineage-placements');let from=el('div'),to=el('div');from.append(el('h3','Original placement · '+(1865+i*18)));to.append(el('h3','Returning placement · '+e[0].slice(0,10)));[5,1,6].forEach(j=>{let d=data(i,j);from.append(el('p',planets[j][1]+' · '+d[0]+' · '+d[1].split(' · ').filter(x=>!x.includes('°')).join(' · ')))});place(to,e[4],'☊ Rahu');place(to,e[2],'♄ Saturn');place(to,(e[4]+180)%360,'☋ Ketu');grid.append(from,to);body.append(grid);let old='lineage-G'+String(i+2).padStart(2,'0')+'.'+(j+2)+'-'+e[0],key='lineage-origin-'+id+'-'+e[0];let ta=el('textarea');let legacy=legacyReturnEvents[i]?.find(x=>x[0].slice(0,10)===e[0].slice(0,10));ta.value=state[key]??state['lineage-cycle-'+i+'-'+e[1]+'-'+e[3]+'-'+e[0]]??(legacy?state['lineage-origin-'+id+'-'+legacy[0]]??state['lineage-G'+String(i+2).padStart(2,'0')+'.'+(j+2)+'-'+legacy[0]]:undefined)??state[old]??'';ta.placeholder='Add Gematria research';ta.setAttribute('aria-label','Generation '+id+' Gematria');ta.oninput=()=>save(key,ta.value);body.append(el('label','Gematria'),ta);child.append(body);branch.append(child)});if(!ev.length)branch.append(el('p','No selected returns occur before January 1, 2081.','muted'));parent.append(branch);v.append(parent)}
 expand.onclick=()=>parents.forEach(p=>p.open=true);collapse.onclick=()=>parents.forEach(p=>p.open=false);v.append(el('p','Extended through December 31, 2080 · Lahiri sidereal / mean nodes · every nodal half-cycle, every third marked major; Saturn direct and retrograde crossings. Swiss Ephemeris 2.10.03 Moshier, daily brackets refined to conjunction, UTC rounded to minute. Not independently cross-validated. Historical research is reserved for a later update.','muted'))}
-let timelinePlanet=0,timelineMode=0;
-let pathView=location.hash!=='#network',pathPlanet=2,pathYear=null,pathOrigin=null;
-function openPaths(j,y=null){
- pathView=yearView=true;pathPlanet=j;pathYear=y;pathOrigin=null;render()
+let pathPlanet=2,pathYear=null,pathOrigin=null;
+function openPaths(j){
+ tab='Planetary Timelines';pathPlanet=Math.min(j,5);pathYear=null;pathOrigin=null;render()
 }
 function drawPaths(v){
  const groups=series[anchor],j=pathPlanet,root=el('section',undefined,'tp'),buttons=el('div',undefined,'tpPlanets');
@@ -168,175 +140,6 @@ function drawPaths(v){
  }
  }
  if(pathYear!==null)highlight(pathYear)
-}
-let networkView=true,yearView=true,linkYear=2024,linkPlanet=6,linkOrigin=-1,sharedOnly=true;
-function renderTimeline(v){
- const tabs=el('div',undefined,'cycleBar');
- tabs.append(action('Full timeline',()=>{pathView=yearView=true;render()},pathView),action('Generational Network',()=>{pathView=false;networkView=yearView=true;render()},!pathView&&yearView&&networkView),action('Connections by year',()=>{pathView=false;networkView=false;yearView=true;render()},!pathView&&yearView&&!networkView),action('Planetary tracks',()=>{pathView=yearView=false;render()},!yearView));v.append(tabs);
- if(pathView)return drawPaths(v);
- if(!yearView)return tracks(v);
- const groups=series[anchor],choices=el('div',undefined,'cycleBar'),box=el('section',undefined,'links');
- v.append(box);box.append(choices);
- const names=['Jupiter','Saturn','Uranus','Neptune','Pluto','Rahu + Ketu','All planets'];
- function pick(label,items,current,fn){
- let s=el('select');s.setAttribute('aria-label',label);
- for(let [id,name] of items){let o=el('option',name);o.value=id;s.append(o)}
- s.value=current;s.onchange=()=>{fn(+s.value);render()};choices.append(s)}
- const records=groups.flatMap((g,i)=>g.slice(1).filter(e=>e[1]!==-2||opposite).map(e=>({i,e,j:e[1]===-2?5:e[1],day:e[0].slice(0,10),year:+e[0].slice(0,4)})));
- const byYear=new Map();
- for(let r of records){
- if(linkPlanet!==6&&r.j!==linkPlanet)continue;
- if(!byYear.has(r.year))byYear.set(r.year,[]);
- byYear.get(r.year).push(r)}
- const count=rows=>new Set(rows.map(r=>r.i)).size;
- const years=[...byYear.keys()].filter(y=>(!sharedOnly||count(byYear.get(y))>1)&&(linkOrigin<0||byYear.get(y).some(r=>r.i===linkOrigin))).sort((a,b)=>a-b);
- pick('Filter by origin',[[-1,'All origins'],...groups.map(([e],i)=>[i,e[0].slice(0,4)+' · '+branchName(i)])],linkOrigin,k=>linkOrigin=k);
- pick('Filter by planet',[6,0,1,2,3,4,5].map(i=>[i,names[i]]),linkPlanet,k=>linkPlanet=k);
- function toggle(text,value,fn){let label=el('label'),c=el('input');c.type='checkbox';c.checked=value;c.onchange=()=>{fn(c.checked);render()};label.append(c,text);choices.append(label)}
- toggle('Shared years only',sharedOnly,x=>sharedOnly=x);
- toggle('Opposite nodes',opposite,x=>opposite=x);
- if(!years.length){box.append(el('p','No matching years through 2080. Try including single origins or choosing another planet.'),action('Show all years',()=>{sharedOnly=false;linkPlanet=6;linkOrigin=-1;render()}));return}
- if(!years.includes(linkYear))linkYear=years.reduce((a,b)=>Math.abs(b-linkYear)<Math.abs(a-linkYear)?b:a);
- pick('Jump to year',years.map(y=>[y,'Year · '+y]),linkYear,y=>linkYear=y);
- const ix=years.indexOf(linkYear),rail=el('div',undefined,'yearRail');
- let size=window.innerWidth<650?3:7,first=Math.max(0,Math.min(ix-Math.floor(size/2),years.length-size));
- function arrow(label,step){let b=action(step<0?'‹':'›',()=>{linkYear=years[ix+step];render()});b.disabled=!years[ix+step];b.setAttribute('aria-label',label);rail.append(b)}
- arrow('Previous matching year',-1);
- for(let y of years.slice(first,first+size)){
- let b=action('',()=>{linkYear=y;render()},y===linkYear),n=count(byYear.get(y));
- b.append(el('strong',y),el('small',n+(n===1?' origin':' origins')));b.setAttribute('aria-pressed',String(y===linkYear));rail.append(b)}
- arrow('Next matching year',1);box.append(rail);
- const rows=byYear.get(linkYear),origins=[...new Set(rows.map(r=>r.i))],dates=new Set(rows.map(r=>r.day));
- const matches=[...dates].filter(d=>new Set(rows.filter(r=>r.day===d).map(r=>r.e[0])).size>1&&count(rows.filter(r=>r.day===d))>1);
- const label=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
- box.append(el('h2',linkYear+' · '+origins.length+(origins.length===1?' origin':' connected origins')),el('p',networkView?'Select an origin to trace connections or a planet for its full timeline. Select the return year to show all paths.': 'Each row starts with an origin year. Select a return date for exact UTC times and placements. ℞ marks retrograde passes.','muted'));
- if(matches.length)box.append(el('p','Shared UTC dates · '+matches.map(label).join('  /  '),'coincide'));
- const board=el('div',undefined,'linkBoard'),lines=el('div'),hub=el('div',undefined,'yearHub'),detail=el('div');
- hub.append(el('small','RETURN YEAR'),el('strong',linkYear),el('span',dates.size+(dates.size===1?' date':' dates')));
- board.append(lines,hub);box.append(board,detail);
- const tones=['#e4b66d','#8fc5ee','#91d9c6','#99abee','#ee9e94','#ceacee'];
- let selected;
- for(let i of origins){
- let row=el('div',undefined,'originRow'),left=el('div'),events=el('div');
- left.append(el('strong',groups[i][0][0].slice(0,4)),el('small',branchName(i)));
- row.append(left,events);lines.append(row);
- for(let j of new Set(rows.filter(r=>r.i===i).map(r=>r.j))){
- let band=el('div',undefined,'returnBand'),planet=el('b',names[j]);planet.style.color=tones[j];band.append(planet);events.append(band);
- for(let r of rows.filter(r=>r.i===i&&r.j===j)){
- let e=r.e,b=action(label(r.day)+(e[1]===-2?' ↔':j<5&&e[2]==='R'?' ℞':''),()=>{
- selected?.removeAttribute('aria-pressed');selected=b;b.setAttribute('aria-pressed','true');
- detail.className='panel';detail.replaceChildren(el('h3',groups[i][0][0].slice(0,10)+' → '+stamp(e)),el('p',names[j]+(e[1]===-2?' · Opposite nodes':' return')+' · '+branchName(i)));
- for(let other of rows.filter(t=>t.day===r.day&&t.e[0]!==e[0]))detail.append(el('p','Also this day · '+groups[other.i][0][0].slice(0,4)+' · '+names[other.j]+' · '+other.e[0].slice(11,19)+' UTC'));
- let sky=el('div',undefined,'sky');detail.append(sky);
- planets.forEach((p,k)=>{let c=el('div'),[z,n]=coord(e,k);c.append(el('b',p[1]),el('strong',z),el('small',n));sky.append(c)});
- detail.append(action('Open this origin in Atlas',()=>{origin=i;tab='Atlas';render()}));
- field(detail,'Gematria','cycle-'+anchor+'-'+groups[i][0][0]+'-'+e[0],'Add research…');
- detail.scrollIntoView?.({block:'nearest'})
- });b.title=stamp(e);if(matches.includes(r.day))b.className='coincide';r.trigger=b;band.append(b)
- }
- }
- }
- if(networkView){
-  const chart=el('div',undefined,'net'),legend=el('div',undefined,'netLegend'),results=el('div',undefined,'netDates');
-  const js=[...new Set(rows.map(r=>r.j))].sort((a,b)=>a-b);
-  const height=Math.max(224,Math.max(js.length,origins.length)*82);
-  chart.style.height=height+'px';
-  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
-  svg.setAttribute('viewBox','0 0 1000 '+height);svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
-  chart.append(svg);board.replaceWith(legend,chart,results);
-  legend.append(el('span','Origin year'),el('span','Planet'),el('span','Return year'));
-  const nodes=[],edges=[],mid=height/2;
-  const y=(arr,id)=>mid+(arr.indexOf(id)-(arr.length-1)/2)*Math.min(98,(height-78)/Math.max(1,arr.length-1));
-  let focus=null;
-  function connect(x,a,z,b,j,i){
-   const line=document.createElementNS(svg.namespaceURI,'path'),d=(z-x)*.48;
-   line.setAttribute('d','M '+x+' '+a+' C '+(x+d)+' '+a+' '+(z-d)+' '+b+' '+z+' '+b);
-   line.setAttribute('stroke',tones[j]);line.setAttribute('fill','none');line.setAttribute('vector-effect','non-scaling-stroke');
-   svg.append(line);edges.push({line,j,i})
-  }
-  function node(name,x,top,type,id,caption){
-   let b=action('',()=>{if(type==='planet')return openPaths(id,linkYear);focus=type==='target'||focus===b?null:b;highlight()});
-   b.className=type;b.style.left=x+'%';b.style.top=top+'px';b.append(el('strong',name));
-   if(caption)b.append(el('small',caption));
-   if(type==='planet')b.style.setProperty('--tone',tones[id]);
-   b.setAttribute('aria-label',type==='target'?'Show all connections in '+linkYear:type==='source'?name+' · '+branchName(id):name);
-   nodes.push({b,type,id});chart.append(b)
-  }
-  for(let i of origins){
-   let a=y(origins,i);
-   node(groups[i][0][0].slice(0,4),12,a,'source',i);
-   for(let j of new Set(rows.filter(r=>r.i===i).map(r=>r.j)))connect(120,a,500,y(js,j),j,i)
-  }
-  for(let j of js){
-   let b=y(js,j),n=new Set(rows.filter(r=>r.j===j).map(r=>r.e[0])).size;
-   connect(500,b,880,mid,j,null);
-   node(names[j],50,b,'planet',j,n+(n===1?' event':' events'))
-  }
-  node(linkYear,88,mid,'target',null);
-  function highlight(){
-   const f=nodes.find(n=>n.b===focus);
-   const active=rows.filter(r=>!f||(f.type==='source'?r.i===f.id:r.j===f.id));
-   for(let {line,j,i} of edges){
-    let on=active.some(r=>r.j===j&&(i===null||r.i===i));
-    line.style.opacity=on?'.92':'.09';line.style.strokeWidth=on&&f?'4':'2.5'
-   }
-   for(let {b,type,id} of nodes){
-    b.style.opacity=type==='target'||active.some(r=>type==='source'?r.i===id:r.j===id)?'1':'.35';
-    b.setAttribute('aria-pressed',String(focus===b))
-   }
-   detail.replaceChildren();detail.className='';results.replaceChildren();
-   const head=el('div',undefined,'cycleBar');
-   head.append(el('strong',f?(f.type==='source'?branchName(f.id)+' · '+groups[f.id][0][0].slice(0,10):names[f.id])+' → '+linkYear:'Return dates · '+linkYear));
-   if(f)head.append(action('Show all',()=>{focus=null;highlight()}));
-   results.append(head);
-   const list=el('div',undefined,'netList');results.append(list);
-   for(let r of [...active].sort((a,b)=>a.e[0].localeCompare(b.e[0]))){
-    let row=action('',()=>r.trigger.click()),date=el('strong',label(r.day)),body=el('span',names[r.j]+(r.e[1]===-2?' ↔':r.j<5&&r.e[2]==='R'?' ℞':''));
-    body.style.color=tones[r.j];if(matches.includes(r.day))date.className='coincide';
-    row.title=stamp(r.e);row.append(date,body,el('small','From '+groups[r.i][0][0].slice(0,4)));list.append(row)
-   }
-  }
-  highlight()
- }
- if(rows.some(r=>r.j===5))box.append(el('p','A single nodal crossing can link several origins. Repeated timestamps refer to the same event. ↔ indicates opposite nodes.','muted'));
-}
-
-function tracks(v){const groups=series[anchor];
-let p=el('div',undefined,'panel');v.append(p);p.append(el('h2','Planetary Return Timeline'),el('p','15 October 1773 – 2080 · Lahiri sidereal · mean nodes'));
-let controls=el('div',undefined,'row');p.append(controls);
-function select(items,value,change){let s=el('select');items.forEach((n,i)=>{let o=el('option',n);o.value=i;s.append(o)});s.value=value;s.onchange=()=>{change(Number(s.value));render()};controls.append(s)}
-select(['Single planet / origin','Single planet / all origins','All planets / selected origin'],timelineMode,x=>timelineMode=x);
-select(planets.map(x=>x[1]),timelinePlanet,x=>timelinePlanet=x);
-
-
-
-
-let scroll=el('div');scroll.style.cssText='overflow-x:auto;padding:12px 0';p.append(scroll);
-let grid=el('div');grid.style.cssText='width:3600px;padding:0 48px 0 0;position:relative';scroll.append(grid);
-const start=Date.parse(groups[0][0][0]),end=Date.UTC(2081,0,1),x=d=>100*(Date.parse(d)-start)/(end-start);
-let axis=el('div');axis.style.cssText='position:relative;height:42px;margin-left:150px';grid.append(axis);
-groups.forEach(([e],i)=>{let a=el('span',e[0].slice(0,10));a.style.cssText='position:absolute;left:'+x(e[0])+'%;font-size:12px';axis.append(a)})
-let detail=el('div',undefined,'panel');p.append(detail);detail.append(el('p','Select an origin or return to inspect its placement.'));
-
-function inspect(i,j,e){
- detail.replaceChildren(el('h3',planets[j][1]+' · '+branchName(i)),el('p',stamp(e)+' · '+(e[1]===-1?'Origin':e[1]===-2?'Opposite nodes':e[2]==='R'&&j<5?'Retrograde return':'Return')));
- let sky=el('div',undefined,'sky');detail.append(sky);
- planets.forEach((p,k)=>{let c=el('div'),[z,n]=coord(e,k);c.append(el('b',p[0]+' '+p[1]),el('strong',z),el('small',n));sky.append(c)});
- field(detail,'Gematria','cycle-'+anchor+'-'+groups[i][0][0]+'-'+e[0],'Add research…')
-}
-let pairs=timelineMode===1?groups.map((_,i)=>[i,timelinePlanet]):timelineMode===2?planets.map((_,j)=>[origin,j]):[[origin,timelinePlanet]];
-pairs.forEach(([i,j])=>{let row=el('div');row.style.cssText='display:flex;align-items:center;min-height:88px;border-bottom:1px solid #444';grid.append(row);let label=el('strong',branchName(i)+' · '+planets[j][1]);label.style.cssText='width:150px;flex-shrink:0';row.append(label);let track=el('div');track.style.cssText='position:relative;flex:1;height:76px;background:linear-gradient(transparent 37px,#666 37px,#666 39px,transparent 39px)';row.append(track);
-let events=groups[i].filter(e=>e[1]===-1||e[1]===Math.min(j,5)||(opposite&&j>=5&&e[1]===-2));
-let lanes=[];
-events.forEach(e=>{
- let year=e[0].slice(0,4),left=x(e[0]),lane=lanes.findIndex(last=>left-last>1.75);
- if(lane<0)lane=lanes.length;lanes[lane]=left;
- let b=action(e[1]===-1?'Origin':year+(e[1]===-2?' ↔':j<5&&e[2]==='R'?' ℞':''),()=>inspect(i,j,e));
- b.title=stamp(e)+' · '+coord(e,j).join(' · ');b.setAttribute('aria-label',planets[j][1]+' · '+b.title);
- b.style.cssText='position:absolute;left:'+left+'%;top:'+(lane*25)+'px;transform:translateX(-50%);font-size:11px;padding:3px 5px;border-color:'+colors[Object.keys(colors)[Math.floor(lon(e,j)/30)]];
- track.append(b)
-});track.style.height=Math.max(76,lanes.length*25)+'px'
-});scroll.scrollLeft=Math.max(0,x(groups[origin][0][0])*34-95);
 }
 function connections(v){
  const groups=series[anchor],p=el('div',undefined,'panel'),t=el('table'),head=el('tr');
@@ -477,7 +280,7 @@ function cycles(v){
 
  choice('cycleOrigin',groups.map(([e],i)=>[i,branchName(i)+' · '+e[0].slice(0,10)]),origin,k=>origin=k);
  let lab=el('label'),cb=el('input');cb.type='checkbox';cb.id='opp';cb.checked=opposite;cb.onchange=()=>{opposite=cb.checked;render()};lab.append(cb,'Include opposite nodes');bar.append(lab);
- if(tab==='Planetary Timelines'){if(pathView){bar.remove();$('heading').textContent='Planetary Timelines';$('dates').textContent='1773–2080 · Lahiri sidereal · UTC';renderTimeline(v);return}if(yearView){bar.remove();$('heading').textContent='Planetary Timelines';$('dates').textContent='1773–2080 · Compare returns from different origins in the same calendar year.';renderTimeline(v);return} $('heading').textContent=tab;$('dates').textContent=branchName(origin)+' · '+stamp(events[0])+' · Through 2080';renderTimeline(v);return }
+ if(tab==='Planetary Timelines'){bar.remove();$('heading').textContent='Full Timeline';$('dates').textContent='1773–2080 · Lahiri sidereal · UTC';drawPaths(v);return}
  if(tab==='Nakshatra connections'){lab.remove();$('heading').textContent=tab;$('dates').textContent=branchName(origin)+' · '+stamp(events[0]);connections(v);return}
  if(tab==='Settings'){lab.remove();$('heading').textContent=tab;$('dates').textContent='Foundation · '+stamp(groups[0][0]);settings(v);return}
  if(tab!=='Return map'){
@@ -514,11 +317,11 @@ function cycles(v){
  natalChart(v);
  let info=el('details');info.append(el('summary','Calculation method and Pluto crossings'),el('p','Swiss Ephemeris · Moshier · geocentric Lahiri sidereal · mean nodes · UTC. Pluto entered Capricorn on 29 Feb 1772 and reversed on 16 Jun. In 1773 it entered on 1 Jan, reversed on 20 Sep and entered again on 15 Oct. Each same-node return starts a new branch. Planetary returns match the branch’s original longitude after a full orbit. Multiple passes can belong to one cycle. Dates are calculated estimates. Only the 1865 archive retains fixed intervals. The October 15 crossing anchors all active charts.'));v.append(info)
 }
-window.addEventListener('hashchange',()=>{if(['#network','#timeline','#transits'].includes(location.hash)){pathView=location.hash!=='#network';tab='Planetary Timelines';networkView=yearView=true;render()}});
+window.addEventListener('hashchange',()=>{if(['#network','#timeline','#transits'].includes(location.hash)){tab='Planetary Timelines';render()}});
 function render(){ $('nav').replaceChildren();let selector=el('select');selector.setAttribute('aria-label','Select generation');names.forEach((n,i)=>{let o=el('option',String(i+1).padStart(2,'0')+' · '+(state['name-'+i]||n)+' | '+(1865+i*18)+'–'+(1882+i*18));o.value=i;selector.append(o)});selector.value=g;selector.onchange=()=>{g=Number(selector.value);render()};$('nav').append(selector);$('heading').textContent=state['name-'+g]||names[g];$('dates').textContent=(1865+g*18)+'–'+(1882+g*18)+' · 18-year cycle';$('comment').value=state['comment-'+g]||'';$('comment').oninput=e=>save('comment-'+g,e.target.value);$('tabs').replaceChildren();['Return map','Atlas','Generational Lineage','Planetary Timelines','Nakshatra connections','Research','Settings','1865 archive'].forEach(n=>{let b=el('button',n,n===tab?'active':'');b.onclick=()=>{if(n==='Generational Lineage')branchFilter=6;tab=n;render()};$('tabs').append(b)});let v=$('view');v.replaceChildren();
 if(['Return map','Atlas','Generational Lineage','Planetary Timelines','Nakshatra connections','Settings'].includes(tab)){$('nav').replaceChildren();$('heading').textContent='Nodal returns · 1773–2080';$('dates').textContent='Selected origin · '+stamp(series[anchor][origin][0])+' · Each same-node return starts a subgeneration.';cycles(v)}else if(tab==='1865 archive'){
  $('nav').append(action('Atlas',()=>{archiveLine=false;render()},!archiveLine),action('Lineage',()=>{archiveLine=true;render()},archiveLine));
- if(archiveLine){renderLineage(v);return}let wrap=el('div',undefined,'atlas-wrap'),t=el('table',undefined,'atlas-table');let head=el('tr'),sub=el('tr');function th(txt,rs,cs){let c=el('th',txt);c.rowSpan=rs;c.colSpan=cs;head.append(c);return c}th('Planet',2,1);['Beginning','Ending'].forEach((n,k)=>{let c=th(n,1,2);c.append(el('small','January 1, '+(1865+(g+k)*18)));sub.append(el('th','Zodiac'),el('th','Nakshatra'))});th('Nakshatras traveled',2,1);th('Self-aspect',2,1);th('Gematria',2,1);let thead=el('thead');thead.append(head,sub);t.append(thead);let body=el('tbody');const deg=[['6°47′','8°59′'],['0°28′','0°44′'],['11°35′','4°28′'],['10°18′','10°39′'],['6°06′','9°42′'],['7°26′','5°43′'],['0°46′','12°23′']];planets.forEach((p,j)=>{let d=data(g,j),tr=el('tr'),c=el('th');c.scope='row';c.append(el('span',p[0],'table-symbol'),el('strong',p[1]),el('small',state['label-'+j]||p[2]));let edit=el('button','Edit');edit.onclick=()=>{let f=el('div');let inputs=['Beginning zodiac degree','Beginning nakshatra / pada','Ending zodiac degree','Ending nakshatra / pada','Nakshatras traveled','Nearest self-aspect'].map((l,k)=>{let x=el('input');x.value=d[k];f.append(el('label',l),x);return x});let s=el('button','Save');s.onclick=()=>{save('data-'+g+'-'+j,inputs.map(x=>x.value));render()};f.append(s);edit.replaceWith(f)};let timeline=el('button','Returns');timeline.onclick=()=>{timelinePlanet=j;timelineMode=0;tab='Planetary Timelines';render()};c.append(edit,timeline);tr.append(c);[0,2].forEach(k=>{let cell=el('td'),z=el('div',d[k]||'Pending','zodiac-cell');z.style.setProperty('--z',colors[(d[k]||'').split(' ')[0]]||'#999');cell.append(z);tr.append(cell);let n=el('td');let parts=(d[k+1]||'—').split(' · ');n.append(el('div',parts.shift()));if(parts.length)n.append(el('small',parts.filter(x=>!x.includes('°')).join(' · ')));tr.append(n)});tr.append(el('td',d[4]!==''?Math.round(Number(d[4])):'—','metric'),el('td',d[5]||'—'));let note=el('td'),ta=el('textarea');let key=g+'-'+j+'-gematria';ta.value=state[key]??[state[g+'-'+j+'-words'],state[g+'-'+j+'-notes']].filter(Boolean).join('\n\n');ta.placeholder='Add research...';ta.setAttribute('aria-label',p[1]+' Gematria');ta.oninput=()=>save(key,ta.value);note.append(ta);tr.append(note);body.append(tr)});t.append(body);wrap.append(t);v.append(wrap);v.append(el('p','Lahiri sidereal · mean nodes · January 1 UTC boundaries. Travel is rounded cumulative motion including retrograde; self-aspect is the nearest major geometric aspect, not necessarily within orb. Saved manual overrides take precedence.','muted'))}
+ if(archiveLine){renderLineage(v);return}let wrap=el('div',undefined,'atlas-wrap'),t=el('table',undefined,'atlas-table');let head=el('tr'),sub=el('tr');function th(txt,rs,cs){let c=el('th',txt);c.rowSpan=rs;c.colSpan=cs;head.append(c);return c}th('Planet',2,1);['Beginning','Ending'].forEach((n,k)=>{let c=th(n,1,2);c.append(el('small','January 1, '+(1865+(g+k)*18)));sub.append(el('th','Zodiac'),el('th','Nakshatra'))});th('Nakshatras traveled',2,1);th('Self-aspect',2,1);th('Gematria',2,1);let thead=el('thead');thead.append(head,sub);t.append(thead);let body=el('tbody');const deg=[['6°47′','8°59′'],['0°28′','0°44′'],['11°35′','4°28′'],['10°18′','10°39′'],['6°06′','9°42′'],['7°26′','5°43′'],['0°46′','12°23′']];planets.forEach((p,j)=>{let d=data(g,j),tr=el('tr'),c=el('th');c.scope='row';c.append(el('span',p[0],'table-symbol'),el('strong',p[1]),el('small',state['label-'+j]||p[2]));let edit=el('button','Edit');edit.onclick=()=>{let f=el('div');let inputs=['Beginning zodiac degree','Beginning nakshatra / pada','Ending zodiac degree','Ending nakshatra / pada','Nakshatras traveled','Nearest self-aspect'].map((l,k)=>{let x=el('input');x.value=d[k];f.append(el('label',l),x);return x});let s=el('button','Save');s.onclick=()=>{save('data-'+g+'-'+j,inputs.map(x=>x.value));render()};f.append(s);edit.replaceWith(f)};let timeline=el('button','Returns');timeline.onclick=()=>{openPaths(j)};c.append(edit,timeline);tr.append(c);[0,2].forEach(k=>{let cell=el('td'),z=el('div',d[k]||'Pending','zodiac-cell');z.style.setProperty('--z',colors[(d[k]||'').split(' ')[0]]||'#999');cell.append(z);tr.append(cell);let n=el('td');let parts=(d[k+1]||'—').split(' · ');n.append(el('div',parts.shift()));if(parts.length)n.append(el('small',parts.filter(x=>!x.includes('°')).join(' · ')));tr.append(n)});tr.append(el('td',d[4]!==''?Math.round(Number(d[4])):'—','metric'),el('td',d[5]||'—'));let note=el('td'),ta=el('textarea');let key=g+'-'+j+'-gematria';ta.value=state[key]??[state[g+'-'+j+'-words'],state[g+'-'+j+'-notes']].filter(Boolean).join('\n\n');ta.placeholder='Add research...';ta.setAttribute('aria-label',p[1]+' Gematria');ta.oninput=()=>save(key,ta.value);note.append(ta);tr.append(note);body.append(tr)});t.append(body);wrap.append(t);v.append(wrap);v.append(el('p','Lahiri sidereal · mean nodes · January 1 UTC boundaries. Travel is rounded cumulative motion including retrograde; self-aspect is the nearest major geometric aspect, not necessarily within orb. Saved manual overrides take precedence.','muted'))}
 
 
 
