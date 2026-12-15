@@ -36,11 +36,21 @@ header,main,footer{max-width:none;width:100%;padding:20px 2vw}.atlas-wrap{overfl
 .originRow:after{content:'';position:absolute;top:50%;left:100%;width:27px;border-top:1px solid #b59967}
 .linkBoard>div:first-child{border-right:1px solid #b59967}
 @media(max-width:720px){.linkBoard{grid-template-columns:1fr}.yearHub{grid-row:1;padding:8px;display:flex;align-items:center;gap:12px}.originRow{grid-template-columns:85px 1fr;margin:6px 12px 6px 0;padding:9px}.originRow:after{width:13px}.returnBand b{width:100%}.returnBand button{font-size:13px;padding:7px}.originRow small{font-size:11px}.links .cycleBar select{max-width:100%}}
+.netLegend{display:grid;grid-template-columns:24% 52% 24%;text-align:center;letter-spacing:.1em;text-transform:uppercase;font-size:12px;color:#b6c1d2;padding-top:15px;background:#10151e;border-radius:15px 15px 0 0}
+.net{position:relative;background:radial-gradient(ellipse at center,#1a2432,#10151e 73%);border-radius:0 0 15px 15px}
+.net svg{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+.net button{position:absolute;transform:translate(-50%,-50%);border:1.5px solid #7b889a;border-radius:50%;width:68px;height:68px;padding:0;font-size:19px;background:#0d1118;color:#fff;transition:opacity .15s}
+.net .target{width:94px;height:94px;background:#f3eddf;color:#151a21;font-size:25px;border:0}
+.net .planet{display:grid;place-content:center;gap:2px;border-radius:15px;width:154px;min-height:0;height:58px;font-size:17px;border-color:var(--tone);color:var(--tone)}
+.net .planet small{font-size:12px}.net button:hover,.net button[aria-pressed=true]{outline:2px solid #fff;outline-offset:3px}
+.netList{display:grid;grid-template-columns:repeat(auto-fit,minmax(146px,1fr));gap:8px;margin-bottom:12px}
+.netList button{text-align:left;display:grid;gap:4px;padding:11px;background:#10151e;font-size:15px}.netList strong{font-size:17px}
+@media(max-width:600px){.net .planet{width:106px;font-size:13px}.net button,.net .target{width:56px;height:56px;font-size:15px}.netLegend{font-size:10px;letter-spacing:0}.netList{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style><header><div><h1>◉ Generational Atlas</h1><small>Foundation · 15 October 1773 · 17:18:07 UTC · Lahiri sidereal</small></div><div class="row"><button id="export">Export research</button><small id="status">Local storage</small></div></header><main><nav id="nav"></nav><h2 id="heading"></h2><p id="dates" class="muted"></p><div class="tabs" id="tabs"></div><section id="view"></section><section class="panel"><label for="comment">Generational commentary</label><textarea id="comment" placeholder="Record observations and connections..."></textarea></section></main><footer>Symbolic research identifiers are not established biological mechanisms. Calculated returns through 2080 · Mean nodes · UTC. Fixed intervals appear only in the archive.</footer><script>
 const names=['Liberation','Foundation','Renaissance','Expansion','Ascension','Empowerment','Innovation','Connection','Transformation','Visionary','Integration','Transcendence'];
 const planets=[['♃','Jupiter','Active DNA','Scorpio 23°27′','Jyeshtha · P3','Gemini 2°18′','Mrigashira · P3',66,'Opposition'],['♄','Saturn','Womb','Libra 7°07′','Swati · P1','Aries 27°23′','Krittika · P1',33,'Opposition'],['♅','Uranus','Vagina','Gemini 4°55′','Mrigashira · P4','Virgo 1°07′','Uttara Phalguni · P2',17,'Square'],['♆','Neptune','Spinal Cord','Pisces 13°38′','Uttara Bhadrapada · P4','Aries 23°58′','Bharani · P4',11,'Sextile'],['♇','Pluto','Cellular Structure','Aries 19°26′','Bharani · P2','Taurus 6°21′','Krittika · P3',7,'Conjunction'],['☊','Rahu','Build','Libra 14°05′','Swati · P3','Libra 25°43′','Vishakha · P2',26,'Conjunction'],['☋','Ketu','Birth','Aries 14°05′','Bharani · P1','Aries 25°43′','Bharani · P4',26,'Conjunction']];
 const colors={Aries:'#f08078',Taurus:'#8ac598',Gemini:'#e7c563',Cancer:'#b9cde2',Leo:'#efab62',Virgo:'#b0bd80',Libra:'#e8a4c9',Scorpio:'#d38ba7',Sagittarius:'#bd9bea',Capricorn:'#aeb8c5',Aquarius:'#76d0df',Pisces:'#a1b4f4'};
-let state={};try{state=JSON.parse(localStorage.getItem('atlas-v1')||'{}')}catch{}let g=0,tab='Return map';if(state['label-3']==='Sperm Cell')delete state['label-3'];const $=id=>document.getElementById(id);function save(k,v){state[k]=v;try{localStorage.setItem('atlas-v1',JSON.stringify(state));$('status').textContent='Saved on this device'}catch{$('status').textContent='Storage unavailable — export notes'}}
+let state={};try{state=JSON.parse(localStorage.getItem('atlas-v1')||'{}')}catch{}let g=0,tab=location.hash==='#network'?'Planetary Timelines':'Return map';if(state['label-3']==='Sperm Cell')delete state['label-3'];const $=id=>document.getElementById(id);function save(k,v){state[k]=v;try{localStorage.setItem('atlas-v1',JSON.stringify(state));$('status').textContent='Saved on this device'}catch{$('status').textContent='Storage unavailable — export notes'}}
 function el(tag,txt,cls){let e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}function field(parent,label,key,placeholder){let l=el('label',label),t=el('textarea');t.value=state[key]||'';t.placeholder=placeholder;t.oninput=()=>save(key,t.value);parent.append(l,t)}
 const calculatedAtlas=[[["Scorpio 23°27′","Jyeshtha · 6°47′ · P3","Gemini 2°18′","Mrigashira · 8°59′ · P3",66,"Opposition"],["Libra 7°07′","Swati · 0°28′ · P1","Aries 27°23′","Krittika · 0°44′ · P1",33,"Opposition"],["Gemini 4°55′","Mrigashira · 11°35′ · P4","Virgo 1°07′","Uttara Phalguni · 4°28′ · P2",17,"Square"],["Pisces 13°38′","Uttara Bhadrapada · 10°18′ · P4","Aries 23°58′","Bharani · 10°39′ · P4",11,"Sextile"],["Aries 19°26′","Bharani · 6°06′ · P2","Taurus 6°21′","Krittika · 9°42′ · P3",7,"Conjunction"],["Libra 14°05′","Swati · 7°26′ · P3","Libra 25°43′","Vishakha · 5°43′ · P2",26,"Conjunction"],["Aries 14°05′","Bharani · 0°46′ · P1","Aries 25°43′","Bharani · 12°23′ · P4",26,"Conjunction"]],[["Gemini 2°18′","Mrigashira · 8°59′ · P3","Sagittarius 3°28′","Mula · 3°29′ · P2",65,"Opposition"],["Aries 27°23′","Krittika · 0°44′ · P1","Sagittarius 15°13′","Purva Ashadha · 1°53′ · P1",35,"Trine"],["Virgo 1°07′","Uttara Phalguni · 4°28′ · P2","Scorpio 21°49′","Jyeshtha · 5°10′ · P2",17,"Square"],["Aries 23°58′","Bharani · 10°39′ · P4","Gemini 5°02′","Mrigashira · 11°42′ · P4",11,"Sextile"],["Taurus 6°21′","Krittika · 9°42′ · P3","Taurus 23°47′","Mrigashira · 0°27′ · P1",7,"Conjunction"],["Libra 25°43′","Vishakha · 5°43′ · P2","Scorpio 7°21′","Anuradha · 4°01′ · P2",26,"Conjunction"],["Aries 25°43′","Bharani · 12°23′ · P4","Taurus 7°21′","Krittika · 10°41′ · P4",26,"Conjunction"]],[["Sagittarius 3°28′","Mula · 3°29′ · P2","Gemini 18°12′","Ardra · 11°32′ · P4",66,"Opposition"],["Sagittarius 15°13′","Purva Ashadha · 1°53′ · P1","Leo 5°04′","Magha · 5°04′ · P2",35,"Trine"],["Scorpio 21°49′","Jyeshtha · 5°10′ · P2","Aquarius 2°26′","Dhanishta · 9°06′ · P3",16,"Sextile"],["Gemini 5°02′","Mrigashira · 11°42′ · P4","Cancer 15°57′","Pushya · 12°37′ · P4",11,"Sextile"],["Taurus 23°47′","Mrigashira · 0°27′ · P1","Gemini 12°47′","Ardra · 6°08′ · P2",7,"Conjunction"],["Scorpio 7°21′","Anuradha · 4°01′ · P2","Scorpio 18°59′","Jyeshtha · 2°19′ · P1",26,"Conjunction"],["Taurus 7°21′","Krittika · 10°41′ · P4","Taurus 18°59′","Rohini · 8°59′ · P3",26,"Conjunction"]],[["Gemini 18°12′","Ardra · 11°32′ · P4","Sagittarius 13°46′","Purva Ashadha · 0°27′ · P1",65,"Opposition"],["Leo 5°04′","Magha · 5°04′ · P2","Aquarius 24°22′","Purva Bhadrapada · 4°22′ · P2",33,"Opposition"],["Aquarius 2°26′","Dhanishta · 9°06′ · P3","Aries 12°42′","Ashwini · 12°43′ · P4",16,"Sextile"],["Cancer 15°57′","Pushya · 12°37′ · P4","Leo 25°57′","Purva Phalguni · 12°37′ · P4",10,"Sextile"],["Gemini 12°47′","Ardra · 6°08′ · P2","Cancer 5°01′","Pushya · 1°42′ · P1",7,"Conjunction"],["Scorpio 18°59′","Jyeshtha · 2°19′ · P1","Sagittarius 0°33′","Mula · 0°34′ · P1",26,"Conjunction"],["Taurus 18°59′","Rohini · 8°59′ · P3","Gemini 0°33′","Mrigashira · 7°14′ · P3",26,"Conjunction"]],[["Sagittarius 13°46′","Purva Ashadha · 0°27′ · P1","Cancer 3°37′","Pushya · 0°17′ · P1",66,"Opposition"],["Aquarius 24°22′","Purva Bhadrapada · 4°22′ · P2","Libra 25°06′","Vishakha · 5°06′ · P2",36,"Trine"],["Aries 12°42′","Ashwini · 12°43′ · P4","Cancer 3°05′","Punarvasu · 13°06′ · P4",17,"Square"],["Leo 25°57′","Purva Phalguni · 12°37′ · P4","Libra 4°46′","Chitra · 11°26′ · P4",10,"Sextile"],["Cancer 5°01′","Pushya · 1°42′ · P1","Leo 3°18′","Magha · 3°18′ · P1",8,"Conjunction"],["Sagittarius 0°33′","Mula · 0°34′ · P1","Sagittarius 12°11′","Mula · 12°11′ · P4",26,"Conjunction"],["Gemini 0°33′","Mrigashira · 7°14′ · P3","Gemini 12°11′","Ardra · 5°31′ · P2",26,"Conjunction"]],[["Cancer 3°37′","Pushya · 0°17′ · P1","Sagittarius 24°19′","Purva Ashadha · 11°00′ · P4",65,"Opposition"],["Libra 25°06′","Vishakha · 5°06′ · P2","Taurus 21°48′","Rohini · 11°49′ · P4",33,"Opposition"],["Cancer 3°05′","Punarvasu · 13°06′ · P4","Virgo 29°15′","Chitra · 5°55′ · P2",17,"Square"],["Libra 4°46′","Chitra · 11°26′ · P4","Scorpio 12°45′","Anuradha · 9°25′ · P3",10,"Sextile"],["Leo 3°18′","Magha · 3°18′ · P1","Virgo 10°56′","Hasta · 0°56′ · P1",10,"Sextile"],["Sagittarius 12°11′","Mula · 12°11′ · P4","Sagittarius 23°46′","Purva Ashadha · 10°26′ · P4",26,"Conjunction"],["Gemini 12°11′","Ardra · 5°31′ · P2","Gemini 23°46′","Punarvasu · 3°46′ · P2",26,"Conjunction"]],[["Sagittarius 24°19′","Purva Ashadha · 11°00′ · P4","Cancer 18°14′","Ashlesha · 1°35′ · P1",66,"Opposition"],["Taurus 21°48′","Rohini · 11°49′ · P4","Capricorn 1°55′","Uttara Ashadha · 5°16′ · P2",34,"Trine"],["Virgo 29°15′","Chitra · 5°55′ · P2","Sagittarius 15°59′","Purva Ashadha · 2°40′ · P1",17,"Square"],["Scorpio 12°45′","Anuradha · 9°25′ · P3","Sagittarius 20°22′","Purva Ashadha · 7°03′ · P3",10,"Sextile"],["Virgo 10°56′","Hasta · 0°56′ · P1","Libra 25°51′","Vishakha · 5°51′ · P2",11,"Sextile"],["Sagittarius 23°46′","Purva Ashadha · 10°26′ · P4","Capricorn 5°23′","Uttara Ashadha · 8°44′ · P3",26,"Conjunction"],["Gemini 23°46′","Punarvasu · 3°46′ · P2","Cancer 5°23′","Pushya · 2°04′ · P1",26,"Conjunction"]],[["Cancer 18°14′","Ashlesha · 1°35′ · P1","Capricorn 4°56′","Uttara Ashadha · 8°16′ · P3",65,"Opposition"],["Capricorn 1°55′","Uttara Ashadha · 5°16′ · P2","Leo 27°46′","Uttara Phalguni · 1°07′ · P1",35,"Trine"],["Sagittarius 15°59′","Purva Ashadha · 2°40′ · P1","Aquarius 25°15′","Purva Bhadrapada · 5°15′ · P2",16,"Sextile"],["Sagittarius 20°22′","Purva Ashadha · 7°03′ · P3","Capricorn 28°26′","Dhanishta · 5°07′ · P2",10,"Sextile"],["Libra 25°51′","Vishakha · 5°51′ · P2","Sagittarius 7°16′","Mula · 7°16′ · P3",11,"Sextile"],["Capricorn 5°23′","Uttara Ashadha · 8°44′ · P3","Capricorn 16°58′","Shravana · 6°59′ · P3",26,"Conjunction"],["Cancer 5°23′","Pushya · 2°04′ · P1","Cancer 16°58′","Ashlesha · 0°19′ · P1",26,"Conjunction"]],[["Capricorn 4°56′","Uttara Ashadha · 8°16′ · P3","Leo 2°12′","Magha · 2°12′ · P1",67,"Opposition"],["Leo 27°46′","Uttara Phalguni · 1°07′ · P1","Pisces 14°05′","Uttara Bhadrapada · 10°46′ · P4",33,"Opposition"],["Aquarius 25°15′","Purva Bhadrapada · 5°15′ · P2","Taurus 8°03′","Krittika · 11°24′ · P4",16,"Sextile"],["Capricorn 28°26′","Dhanishta · 5°07′ · P2","Pisces 7°28′","Uttara Bhadrapada · 4°09′ · P2",10,"Sextile"],["Sagittarius 7°16′","Mula · 7°16′ · P3","Capricorn 10°06′","Shravana · 0°07′ · P1",9,"Sextile"],["Capricorn 16°58′","Shravana · 6°59′ · P3","Capricorn 28°36′","Dhanishta · 5°16′ · P2",26,"Conjunction"],["Cancer 16°58′","Ashlesha · 0°19′ · P1","Cancer 28°36′","Ashlesha · 11°56′ · P4",26,"Conjunction"]],[["Leo 2°12′","Magha · 2°12′ · P1","Capricorn 15°57′","Shravana · 5°58′ · P2",65,"Opposition"],["Pisces 14°05′","Uttara Bhadrapada · 10°46′ · P4","Scorpio 12°36′","Anuradha · 9°17′ · P3",35,"Trine"],["Taurus 8°03′","Krittika · 11°24′ · P4","Leo 1°59′","Magha · 2°00′ · P1",17,"Square"],["Pisces 7°28′","Uttara Bhadrapada · 4°09′ · P2","Aries 17°40′","Bharani · 4°21′ · P2",11,"Sextile"],["Capricorn 10°06′","Shravana · 0°07′ · P1","Aquarius 6°27′","Dhanishta · 13°08′ · P4",8,"Conjunction"],["Capricorn 28°36′","Dhanishta · 5°16′ · P2","Aquarius 10°11′","Shatabhisha · 3°31′ · P2",26,"Conjunction"],["Cancer 28°36′","Ashlesha · 11°56′ · P4","Leo 10°11′","Magha · 10°11′ · P4",26,"Conjunction"]],[["Capricorn 15°57′","Shravana · 5°58′ · P2","Leo 15°25′","Purva Phalguni · 2°05′ · P1",67,"Opposition"],["Scorpio 12°36′","Anuradha · 9°17′ · P3","Gemini 17°38′","Ardra · 10°59′ · P4",34,"Trine"],["Leo 1°59′","Magha · 2°00′ · P1","Libra 26°04′","Vishakha · 6°04′ · P2",17,"Square"],["Aries 17°40′","Bharani · 4°21′ · P2","Taurus 28°44′","Mrigashira · 5°24′ · P2",11,"Sextile"],["Aquarius 6°27′","Dhanishta · 13°08′ · P4","Aquarius 28°40′","Purva Bhadrapada · 8°40′ · P3",8,"Conjunction"],["Aquarius 10°11′","Shatabhisha · 3°31′ · P2","Aquarius 21°48′","Purva Bhadrapada · 1°49′ · P1",26,"Conjunction"],["Leo 10°11′","Magha · 10°11′ · P4","Leo 21°48′","Purva Phalguni · 8°29′ · P3",26,"Conjunction"]],[["Leo 15°25′","Purva Phalguni · 2°05′ · P1","Capricorn 27°22′","Dhanishta · 4°03′ · P2",64,"Opposition"],["Gemini 17°38′","Ardra · 10°59′ · P4","Capricorn 18°52′","Shravana · 8°53′ · P3",34,"Trine"],["Libra 26°04′","Vishakha · 6°04′ · P2","Capricorn 9°24′","Uttara Ashadha · 12°45′ · P4",16,"Sextile"],["Taurus 28°44′","Mrigashira · 5°24′ · P2","Cancer 9°41′","Pushya · 6°21′ · P2",11,"Sextile"],["Aquarius 28°40′","Purva Bhadrapada · 8°40′ · P3","Pisces 18°13′","Revati · 1°34′ · P1",7,"Conjunction"],["Aquarius 21°48′","Purva Bhadrapada · 1°49′ · P1","Pisces 3°23′","Uttara Bhadrapada · 0°04′ · P1",26,"Conjunction"],["Leo 21°48′","Purva Phalguni · 8°29′ · P3","Virgo 3°23′","Uttara Phalguni · 6°44′ · P3",26,"Conjunction"]]];
 function data(i,j){return state['data-'+i+'-'+j]||calculatedAtlas[i][j]}
@@ -57,10 +67,10 @@ for(let i=0;i<12;i++){let parent=el('details',undefined,'lineage-parent');parent
 let ev=returnEvents[i]||[];ev.forEach((e,j)=>{let id=(i+1)+'.'+(j+2),child=el('details',undefined,'lineage-child '+(e[1]==='N'?'node-branch':e[1]==='M'?'same-branch':'saturn-branch'));let s=el('summary');s.append(el('strong','Generation '+id),el('span',(e[1]==='N'?'☊☋ Build / Birth — opposite return':e[1]==='M'?'☊☋ Build / Birth — same-node return':e[1]==='R'?'♄ Womb — retrograde conjunction':'♄ Womb — direct conjunction')+' · '+(['N','M'].includes(e[1])?(e[3]%3===0?'Major nodal milestone ':'Mini-subdivision '):'Saturn cycle ')+e[3]),el('small',fmt(e[0])));child.append(s);let body=el('div',undefined,'lineage-content');body.append(el('p','Origin: '+gn(i)),el('p','Occurs during: '+gn(Math.floor((Number(e[0].slice(0,4))-1865)/18))+' (chronological reference only)','muted'));let grid=el('div',undefined,'lineage-placements');let from=el('div'),to=el('div');from.append(el('h3','Original placement · '+(1865+i*18)));to.append(el('h3','Returning placement · '+e[0].slice(0,10)));[5,1,6].forEach(j=>{let d=data(i,j);from.append(el('p',planets[j][1]+' · '+d[0]+' · '+d[1].split(' · ').filter(x=>!x.includes('°')).join(' · ')))});place(to,e[4],'☊ Rahu');place(to,e[2],'♄ Saturn');place(to,(e[4]+180)%360,'☋ Ketu');grid.append(from,to);body.append(grid);let old='lineage-G'+String(i+2).padStart(2,'0')+'.'+(j+2)+'-'+e[0],key='lineage-origin-'+id+'-'+e[0];let ta=el('textarea');let legacy=legacyReturnEvents[i]?.find(x=>x[0].slice(0,10)===e[0].slice(0,10));ta.value=state[key]??state['lineage-cycle-'+i+'-'+e[1]+'-'+e[3]+'-'+e[0]]??(legacy?state['lineage-origin-'+id+'-'+legacy[0]]??state['lineage-G'+String(i+2).padStart(2,'0')+'.'+(j+2)+'-'+legacy[0]]:undefined)??state[old]??'';ta.placeholder='Add Gematria research';ta.setAttribute('aria-label','Generation '+id+' Gematria');ta.oninput=()=>save(key,ta.value);body.append(el('label','Gematria'),ta);child.append(body);branch.append(child)});if(!ev.length)branch.append(el('p','No selected returns occur before January 1, 2081.','muted'));parent.append(branch);v.append(parent)}
 expand.onclick=()=>parents.forEach(p=>p.open=true);collapse.onclick=()=>parents.forEach(p=>p.open=false);v.append(el('p','Extended through December 31, 2080 · Lahiri sidereal / mean nodes · every nodal half-cycle, every third marked major; Saturn direct and retrograde crossings. Swiss Ephemeris 2.10.03 Moshier, daily brackets refined to conjunction, UTC rounded to minute. Not independently cross-validated. Historical research is reserved for a later update.','muted'))}
 let timelinePlanet=0,timelineMode=0;
-let yearView=true,linkYear=2024,linkPlanet=6,linkOrigin=-1,sharedOnly=true;
+let networkView=true,yearView=true,linkYear=2024,linkPlanet=6,linkOrigin=-1,sharedOnly=true;
 function renderTimeline(v){
  const tabs=el('div',undefined,'cycleBar');
- tabs.append(action('Connections by year',()=>{yearView=true;render()},yearView),action('Planetary tracks',()=>{yearView=false;render()},!yearView));v.append(tabs);
+ tabs.append(action('Generational Network',()=>{networkView=true;yearView=true;render()},yearView&&networkView),action('Connections by year',()=>{networkView=false;yearView=true;render()},yearView&&!networkView),action('Planetary tracks',()=>{yearView=false;render()},!yearView));v.append(tabs);
  if(!yearView)return tracks(v);
  const groups=series[anchor],choices=el('div',undefined,'cycleBar'),box=el('section',undefined,'links');
  v.append(box);box.append(choices);
@@ -96,7 +106,7 @@ function renderTimeline(v){
  const rows=byYear.get(linkYear),origins=[...new Set(rows.map(r=>r.i))],dates=new Set(rows.map(r=>r.day));
  const matches=[...dates].filter(d=>new Set(rows.filter(r=>r.day===d).map(r=>r.e[0])).size>1&&count(rows.filter(r=>r.day===d))>1);
  const label=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
- box.append(el('h2',linkYear+' · '+origins.length+(origins.length===1?' origin':' connected origins')),el('p','Each row starts with an origin year. Select a return date for exact UTC times and placements. ℞ marks retrograde passes.','muted'));
+ box.append(el('h2',linkYear+' · '+origins.length+(origins.length===1?' origin':' connected origins')),el('p',networkView?'Select an origin or planet to trace its connections. Select the return year to show all paths.': 'Each row starts with an origin year. Select a return date for exact UTC times and placements. ℞ marks retrograde passes.','muted'));
  if(matches.length)box.append(el('p','Shared UTC dates · '+matches.map(label).join('  /  '),'coincide'));
  const board=el('div',undefined,'linkBoard'),lines=el('div'),hub=el('div',undefined,'yearHub'),detail=el('div');
  hub.append(el('small','RETURN YEAR'),el('strong',linkYear),el('span',dates.size+(dates.size===1?' date':' dates')));
@@ -119,9 +129,71 @@ function renderTimeline(v){
  detail.append(action('Open this origin in Atlas',()=>{origin=i;tab='Atlas';render()}));
  field(detail,'Gematria','cycle-'+anchor+'-'+groups[i][0][0]+'-'+e[0],'Add research…');
  detail.scrollIntoView?.({block:'nearest'})
- });b.title=stamp(e);if(matches.includes(r.day))b.className='coincide';band.append(b)
+ });b.title=stamp(e);if(matches.includes(r.day))b.className='coincide';r.trigger=b;band.append(b)
  }
  }
+ }
+ if(networkView){
+  const chart=el('div',undefined,'net'),legend=el('div',undefined,'netLegend'),results=el('div',undefined,'netDates');
+  const js=[...new Set(rows.map(r=>r.j))].sort((a,b)=>a-b);
+  const height=Math.max(224,Math.max(js.length,origins.length)*82);
+  chart.style.height=height+'px';
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 1000 '+height);svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
+  chart.append(svg);board.replaceWith(legend,chart,results);
+  legend.append(el('span','Origin year'),el('span','Planet'),el('span','Return year'));
+  const nodes=[],edges=[],mid=height/2;
+  const y=(arr,id)=>mid+(arr.indexOf(id)-(arr.length-1)/2)*Math.min(98,(height-78)/Math.max(1,arr.length-1));
+  let focus=null;
+  function connect(x,a,z,b,j,i){
+   const line=document.createElementNS(svg.namespaceURI,'path'),d=(z-x)*.48;
+   line.setAttribute('d','M '+x+' '+a+' C '+(x+d)+' '+a+' '+(z-d)+' '+b+' '+z+' '+b);
+   line.setAttribute('stroke',tones[j]);line.setAttribute('fill','none');line.setAttribute('vector-effect','non-scaling-stroke');
+   svg.append(line);edges.push({line,j,i})
+  }
+  function node(name,x,top,type,id,caption){
+   let b=action('',()=>{focus=type==='target'||focus===b?null:b;highlight()});
+   b.className=type;b.style.left=x+'%';b.style.top=top+'px';b.append(el('strong',name));
+   if(caption)b.append(el('small',caption));
+   if(type==='planet')b.style.setProperty('--tone',tones[id]);
+   b.setAttribute('aria-label',type==='target'?'Show all connections in '+linkYear:type==='source'?name+' · '+branchName(id):name);
+   nodes.push({b,type,id});chart.append(b)
+  }
+  for(let i of origins){
+   let a=y(origins,i);
+   node(groups[i][0][0].slice(0,4),12,a,'source',i);
+   for(let j of new Set(rows.filter(r=>r.i===i).map(r=>r.j)))connect(120,a,500,y(js,j),j,i)
+  }
+  for(let j of js){
+   let b=y(js,j),n=new Set(rows.filter(r=>r.j===j).map(r=>r.e[0])).size;
+   connect(500,b,880,mid,j,null);
+   node(names[j],50,b,'planet',j,n+(n===1?' event':' events'))
+  }
+  node(linkYear,88,mid,'target',null);
+  function highlight(){
+   const f=nodes.find(n=>n.b===focus);
+   const active=rows.filter(r=>!f||(f.type==='source'?r.i===f.id:r.j===f.id));
+   for(let {line,j,i} of edges){
+    let on=active.some(r=>r.j===j&&(i===null||r.i===i));
+    line.style.opacity=on?'.92':'.09';line.style.strokeWidth=on&&f?'4':'2.5'
+   }
+   for(let {b,type,id} of nodes){
+    b.style.opacity=type==='target'||active.some(r=>type==='source'?r.i===id:r.j===id)?'1':'.35';
+    b.setAttribute('aria-pressed',String(focus===b))
+   }
+   detail.replaceChildren();detail.className='';results.replaceChildren();
+   const head=el('div',undefined,'cycleBar');
+   head.append(el('strong',f?(f.type==='source'?branchName(f.id)+' · '+groups[f.id][0][0].slice(0,10):names[f.id])+' → '+linkYear:'Return dates · '+linkYear));
+   if(f)head.append(action('Show all',()=>{focus=null;highlight()}));
+   results.append(head);
+   const list=el('div',undefined,'netList');results.append(list);
+   for(let r of [...active].sort((a,b)=>a.e[0].localeCompare(b.e[0]))){
+    let row=action('',()=>r.trigger.click()),date=el('strong',label(r.day)),body=el('span',names[r.j]+(r.e[1]===-2?' ↔':r.j<5&&r.e[2]==='R'?' ℞':''));
+    body.style.color=tones[r.j];if(matches.includes(r.day))date.className='coincide';
+    row.title=stamp(r.e);row.append(date,body,el('small','From '+groups[r.i][0][0].slice(0,4)));list.append(row)
+   }
+  }
+  highlight()
  }
  if(rows.some(r=>r.j===5))box.append(el('p','A single nodal crossing can link several origins. Repeated timestamps refer to the same event. ↔ indicates opposite nodes.','muted'));
 }
@@ -339,6 +411,7 @@ function cycles(v){
  natalChart(v);
  let info=el('details');info.append(el('summary','Calculation method and Pluto crossings'),el('p','Swiss Ephemeris · Moshier · geocentric Lahiri sidereal · mean nodes · UTC. Pluto entered Capricorn on 29 Feb 1772 and reversed on 16 Jun. In 1773 it entered on 1 Jan, reversed on 20 Sep and entered again on 15 Oct. Each same-node return starts a new branch. Planetary returns match the branch’s original longitude after a full orbit. Multiple passes can belong to one cycle. Dates are calculated estimates. Only the 1865 archive retains fixed intervals. The October 15 crossing anchors all active charts.'));v.append(info)
 }
+window.addEventListener('hashchange',()=>{if(location.hash==='#network'){tab='Planetary Timelines';networkView=yearView=true;render()}});
 function render(){ $('nav').replaceChildren();let selector=el('select');selector.setAttribute('aria-label','Select generation');names.forEach((n,i)=>{let o=el('option',String(i+1).padStart(2,'0')+' · '+(state['name-'+i]||n)+' | '+(1865+i*18)+'–'+(1882+i*18));o.value=i;selector.append(o)});selector.value=g;selector.onchange=()=>{g=Number(selector.value);render()};$('nav').append(selector);$('heading').textContent=state['name-'+g]||names[g];$('dates').textContent=(1865+g*18)+'–'+(1882+g*18)+' · 18-year cycle';$('comment').value=state['comment-'+g]||'';$('comment').oninput=e=>save('comment-'+g,e.target.value);$('tabs').replaceChildren();['Return map','Atlas','Generational Lineage','Planetary Timelines','Nakshatra connections','Research','Settings','1865 archive'].forEach(n=>{let b=el('button',n,n===tab?'active':'');b.onclick=()=>{if(n==='Generational Lineage')branchFilter=6;tab=n;render()};$('tabs').append(b)});let v=$('view');v.replaceChildren();
 if(['Return map','Atlas','Generational Lineage','Planetary Timelines','Nakshatra connections','Settings'].includes(tab)){$('nav').replaceChildren();$('heading').textContent='Nodal returns · 1773–2080';$('dates').textContent='Selected origin · '+stamp(series[anchor][origin][0])+' · Each same-node return starts a subgeneration.';cycles(v)}else if(tab==='1865 archive'){
  $('nav').append(action('Atlas',()=>{archiveLine=false;render()},!archiveLine),action('Lineage',()=>{archiveLine=true;render()},archiveLine));
