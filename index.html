@@ -168,22 +168,25 @@ function rising1773(lat,lon){
  if(-Math.sin(t)*Math.cos(a)+Math.cos(t)*Math.cos(e)*Math.sin(a)<0)a+=Math.PI;
  return (a/rad-sky1773.ay+360)%360
 }
+const philadelphia=[39.9526,-75.1652];
+function chartLocation(){return state.phillyOverride===undefined?philadelphia:state.phillyOverride}
 function natalChart(v){
  const section=el('section'),layout=el('div',undefined,'birthLayout'),place=el('p',undefined,'muted'),details=el('details'),form=el('form');
  section.id='natal';v.append(section);
  section.append(el('h2','Foundation natal chart'),el('p','15 October 1773 · 17:18:07 UTC · Lahiri sidereal · Mean nodes'),place,details,layout,el('small','South Indian D1 · Signs stay fixed as you explore returns. ℞ indicates retrograde motion. Positions are geocentric.'));
  details.append(el('summary','Set location for the Ascendant and Whole Sign houses'),form);
  function input(title,limit,i){
- let label=el('label',title),x=el('input');x.type='number';x.required=true;x.min=-limit;x.max=limit;x.step='any';x.value=state.foundationCoords?.[i]??'';label.append(x);form.append(label);return x
+ let label=el('label',title),x=el('input');x.type='number';x.required=true;x.min=-limit;x.max=limit;x.step='any';x.value=chartLocation()?.[i]??'';label.append(x);form.append(label);return x
  }
  let lat=input('Latitude (south −)',89.99999,0),lon=input('Longitude (west −)',180,1);
- const clear=action('Clear location',()=>{lat.value=lon.value='';save('foundationCoords',null);draw()});clear.type='button';
- form.append(el('button','Apply coordinates'),clear);
- form.onsubmit=e=>{e.preventDefault();save('foundationCoords',[+lat.value,+lon.value]);details.open=false;draw()};
+ const clear=action('Clear location',()=>{lat.value=lon.value='';save('phillyOverride',null);draw()});clear.type='button';
+ const reset=action('Use Philadelphia',()=>{[lat.value,lon.value]=philadelphia;save('phillyOverride',philadelphia);details.open=false;draw()});reset.type='button';
+ form.append(el('button','Apply coordinates'),reset,clear);
+ form.onsubmit=e=>{e.preventDefault();save('phillyOverride',[+lat.value,+lon.value]);details.open=false;draw()};
  function draw(){
- const loc=state.foundationCoords,grid=el('div',undefined,'rasi'),center=el('div',undefined,'rasiCenter'),wrap=el('div'),table=el('table'),signs=Object.keys(colors);
+ const loc=chartLocation(),grid=el('div',undefined,'rasi'),center=el('div',undefined,'rasiCenter'),wrap=el('div'),table=el('table'),signs=Object.keys(colors);
  const asc=loc?rising1773(...loc):null,house=i=>1+(i-Math.floor(asc/30)+12)%12;
- place.textContent=loc?'Whole Sign houses · '+loc[0]+'° latitude, '+loc[1]+'° longitude':'Enter a location below to add the Ascendant and houses.';
+ place.textContent=loc&&loc.every((x,i)=>x===philadelphia[i])?'Philadelphia, Pennsylvania · 39.9526° N, 75.1652° W · Whole Sign houses':loc?'Whole Sign houses · '+loc[0]+'° latitude, '+loc[1]+'° longitude':'Enter a location below to add the Ascendant and houses.';
  layout.replaceChildren(grid,wrap);wrap.style.overflowX='auto';wrap.append(table);
  center.append(el('small','D1  /  RĀŚI'),el('strong','15 October 1773'),el('span','17:18:07 UTC'),el('small',loc?'Ascendant · '+signs[Math.floor(asc/30)]:'Pluto enters Capricorn'));grid.append(center);
  const cells=signs.map((name,i)=>{
@@ -268,5 +271,5 @@ else if(tab==='Research'){$('nav').replaceChildren();$('heading').textContent='R
  }names.forEach((n,i)=>planets.forEach((pl,j)=>{let w=state[i+'-'+j+'-gematria']??[state[i+'-'+j+'-words'],state[i+'-'+j+'-notes']].filter(Boolean).join('\n\n');if(w&&w.toLowerCase().includes(search.value.toLowerCase())){let a=el('div',undefined,'panel');a.append(el('h3','Archive · '+(1865+i*18)+' · '+n+' · '+pl[1]),el('p',w));results.append(a)}}))}search.oninput=find;p.append(search,results);find();v.append(p)}
 }
 function settings(v){let p=el('div',undefined,'panel');p.append(el('h3','Research settings'));[['Generation name','oct-name-'+origin,branchName(origin)],...planets.map((pl,j)=>[pl[1]+' identifier','label-'+j,state['label-'+j]||pl[2]])].forEach(([l,k,val])=>{let x=el('input');x.value=val;x.onchange=()=>{save(k,x.value);render()};p.append(el('label',l),x)});v.append(p)}
-$('export').onclick=()=>{let a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({foundation:series[anchor][0][0][0],natal:body1773.map((body,i)=>({body,longitude:sky1773.points[i][0],retrograde:sky1773.points[i][1]})),state,planets:planets.map(p=>p.slice(0,3)),series:series[anchor],motion:motion[anchor],cutoff,archive1865:{names,calculatedAtlas,returnEvents}},null,2)],{type:'application/json'}));a.download='generational-atlas-research.json';a.click();URL.revokeObjectURL(a.href)};render();
+$('export').onclick=()=>{let a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({foundation:series[anchor][0][0][0],location:chartLocation(),ascendant:chartLocation()?rising1773(...chartLocation()):null,natal:body1773.map((body,i)=>({body,longitude:sky1773.points[i][0],retrograde:sky1773.points[i][1]})),state,planets:planets.map(p=>p.slice(0,3)),series:series[anchor],motion:motion[anchor],cutoff,archive1865:{names,calculatedAtlas,returnEvents}},null,2)],{type:'application/json'}));a.download='generational-atlas-research.json';a.click();URL.revokeObjectURL(a.href)};render();
 </script></html>
