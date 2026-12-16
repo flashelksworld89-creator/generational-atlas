@@ -8,9 +8,9 @@ from scipy.optimize import brentq
 import swisseph as swe
 
 swe.set_sid_mode(1)
-epoch = dt.datetime(1773, 1, 1)
+epoch = dt.datetime(1607, 1, 1)
 end = (dt.datetime(2081, 1, 1) - epoch).days
-jd = swe.julday(1773, 1, 1, 0)
+jd = swe.julday(1607, 1, 1, 0)
 flags = swe.FLG_MOSEPH | swe.FLG_SIDEREAL | 256  # include speed
 # Units of 3 degrees 20 minutes. Sign and nakshatra edges coincide every 120 degrees.
 edges = sorted(set(range(0,108,9)) | set(range(0,108,4)))

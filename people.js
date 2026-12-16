@@ -3,17 +3,17 @@ function peopleView(root){
  const d=directory,groups=series[anchor],signs=Object.keys(colors)
  const section=(parent,cls)=>{const box=el('div',undefined,cls);parent.append(box);return box}
  const generation=p=>groups.findLastIndex(g=>g[0][0]<=(p.utc||p.date+'-07-01T00:00:00Z'))
- const period=i=>i<0?'Before the Atlas':(i?'#'+i:'Foundation')+' · '+branchName(i)
+ const period=i=>i<0?'Before the Atlas':periodCode(i)+' · '+branchName(i)
  const date=p=>p.date.length===4?'c. '+p.date:new Date(p.date+'T00:00Z').toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})
  const method=p=>!p.sky?'Day unknown':p.time?'Reported time':'Sunrise estimate'
  const pane=section(root,'people')
- pane.append(el('h3','Presidents & African American leaders'),el('p','45 U.S. presidents · 51 selected African American leaders · Barack Obama appears in both groups.','muted'))
+ pane.append(el('h3','Presidents, leaders & colonial figures'),el('p','45 U.S. presidents · 53 selected African American leaders · 13 colonial profiles · Barack Obama appears in both groups.','muted'))
  const top=section(pane,'peFilters')
  const name=el('input');name.type='search';name.placeholder='Search name, year or birthplace';name.setAttribute('aria-label',name.placeholder);name.value=d.query
  top.append(name)
  const group=el('select'),era=el('select')
  group.setAttribute('aria-label','People group');era.setAttribute('aria-label','Birth generation')
- for(const [key,label] of [['all','All people'],['pres','U.S. presidents'],['leaders','African American leaders']])group.add(new Option(label,key))
+ for(const [key,label] of [['all','All people'],['pres','U.S. presidents'],['leaders','African American leaders'],['colonial','Colonial figures']])group.add(new Option(label,key))
  group.value=d.group;era.add(new Option('All birth generations',''))
  for(const i of [...new Set(peopleData.map(generation))].sort((a,b)=>a-b))era.add(new Option(period(i),i))
  era.value=d.period;top.append(group,era,action('Reset',()=>{name.value=d.query='';group.value=d.group='all';era.value=d.period='';d.selected=0;refresh()}))
@@ -30,7 +30,7 @@ function peopleView(root){
   if(i>=0){
    line.append(el('small',groups[i][0][0].slice(0,10)+' → '+groups[i+1][0][0].slice(0,10)+' · UTC boundaries'))
    line.append(action('View generation ↗',()=>{origin=i;tab='Atlas';render()}),action('See people in this generation',()=>{era.value=d.period=String(i);name.value=d.query='';group.value=d.group='all';refresh();pane.scrollIntoView({block:'start'})}))
-  }else line.append(el('small','Born before the October 15, 1773 foundation.'))
+  }else line.append(el('small','Born before the 1606 nodal boundary.'))
   const links=section(profile,'peLinks')
   for(const [label,url] of [['Biography & dates',p.bio],['Time source',p.timing]]){
    if(!url||label==='Time source'&&url===p.bio)continue
@@ -66,7 +66,7 @@ function peopleView(root){
  }
  function refresh(){
   const query=d.query.trim().toLowerCase()
-  const rows=peopleData.filter(p=>(d.group==='all'||(d.group==='pres'?p.order:p.leader))&&(d.period===''||generation(p)===+d.period)&&[p.name,p.date,date(p),p.place,p.role].join(' ').toLowerCase().includes(query))
+  const rows=peopleData.filter(p=>(d.group==='all'||(d.group==='pres'?p.order:d.group==='colonial'?p.colonial:p.leader))&&(d.period===''||generation(p)===+d.period)&&[p.name,p.date,date(p),p.place,p.role].join(' ').toLowerCase().includes(query))
   if(d.group==='leaders')rows.sort((a,b)=>a.name.localeCompare(b.name))
   list.replaceChildren();profile.replaceChildren()
   summary.textContent=rows.length+' profiles · Choose a name, birth date or place to open the chart.'

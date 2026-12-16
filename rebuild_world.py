@@ -12,9 +12,9 @@ import swisseph as swe
 
 swe.set_sid_mode(swe.SIDM_LAHIRI)
 flags = swe.FLG_MOSEPH | swe.FLG_SIDEREAL | swe.FLG_SPEED
-epoch = dt.datetime(1773, 1, 1)
+epoch = dt.datetime(1607, 1, 1)
 stop = (dt.datetime(2081, 1, 1) - epoch).days
-jd = swe.julday(1773, 1, 1, 0)
+jd = swe.julday(1607, 1, 1, 0)
 bodies = [swe.JUPITER, swe.SATURN, swe.URANUS, swe.NEPTUNE, swe.PLUTO, swe.MEAN_NODE]
 # Exclude passes belonging to the starting revolution using roughly half an orbit.
 exclude = [2100, 5200, 15000, 29000, 44000, 3300]

@@ -6256,5 +6256,546 @@ const peopleData=[
     true
    ]
   ]
+ },
+ {
+  "name": "Powhatan",
+  "date": "1545",
+  "place": "Tidewater Virginia",
+  "role": "Paramount chief of Tsenacomoco",
+  "bio": "https://academic.oup.com/oxford-dictionary-of-national-biography/reference/63486/reference-article-abstract/581792289",
+  "lat": null,
+  "lon": null,
+  "colonial": true,
+  "leader": false,
+  "note": "Estimated year. Exact birth date unknown."
+ },
+ {
+  "name": "Pocahontas",
+  "date": "1597",
+  "place": "Tsenacomoco, Virginia",
+  "role": "Powhatan diplomat and daughter of Powhatan",
+  "bio": "https://www.nps.gov/people/pocahontas.htm",
+  "lat": null,
+  "lon": null,
+  "colonial": true,
+  "leader": false,
+  "note": "Estimated year. Exact birth date unknown."
+ },
+ {
+  "name": "Elizabeth Key",
+  "date": "1630",
+  "place": "Warwick County, VA",
+  "role": "Won a freedom suit in Virginia in 1656",
+  "bio": "https://nscda.org/wp-content/uploads/2025/06/105-Parse-Elizabeth-_Key_-Grinsted-Parse-VA-Sued-for-Her-Freedom.docx.pdf#page=1",
+  "lat": null,
+  "lon": null,
+  "colonial": true,
+  "leader": true,
+  "note": "Estimated year. Exact birth date unknown."
+ },
+ {
+  "name": "Metacomet",
+  "date": "1638",
+  "place": "Wampanoag homeland, Massachusetts",
+  "role": "Wampanoag sachem also known as King Philip",
+  "bio": "https://apps.lib.umich.edu/online-exhibits/exhibits/show/great-native-american-chiefs/group-of-native-american-chief/chief--king-philip--aka-metaco",
+  "lat": null,
+  "lon": null,
+  "colonial": true,
+  "leader": false,
+  "note": "Estimated year. Exact birth date unknown."
+ },
+ {
+  "name": "William Penn",
+  "date": "1644-10-24",
+  "place": "London, England",
+  "role": "Quaker and founder of Pennsylvania",
+  "bio": "https://www.loc.gov/item/today-in-history/october-14/?loclr=fbloc",
+  "lat": 51.51,
+  "lon": -0.13,
+  "colonial": true,
+  "leader": false,
+  "note": "October 14 Old Style, converted to Gregorian.",
+  "utc": "1644-10-24T06:41:18Z",
+  "sky": [
+   [
+    191.5742692,
+    false
+   ],
+   [
+    192.5539261,
+    false
+   ],
+   [
+    122.8985233,
+    false
+   ],
+   [
+    215.4919389,
+    false
+   ],
+   [
+    152.9318936,
+    false
+   ],
+   [
+    75.8225887,
+    false
+   ],
+   [
+    40.5561975,
+    true
+   ],
+   [
+    357.3883917,
+    true
+   ],
+   [
+    211.3358873,
+    false
+   ],
+   [
+    223.7308305,
+    false
+   ],
+   [
+    46.9111806,
+    true
+   ],
+   [
+    135.8219351,
+    true
+   ],
+   [
+    315.8219351,
+    true
+   ]
+  ]
+ },
+ {
+  "name": "Queen Anne",
+  "date": "1665-02-16",
+  "place": "London, England",
+  "role": "First monarch of Great Britain",
+  "bio": "https://www.westminster-abbey.org/abbey-commemorations/royals/queen-anne",
+  "lat": 51.51,
+  "lon": -0.13,
+  "colonial": true,
+  "leader": false,
+  "note": "February 6 Old Style, converted to Gregorian.",
+  "utc": "1665-02-16T07:12:12Z",
+  "sky": [
+   [
+    306.181046,
+    false
+   ],
+   [
+    309.0334552,
+    false
+   ],
+   [
+    321.9455963,
+    false
+   ],
+   [
+    314.8928369,
+    true
+   ],
+   [
+    346.181985,
+    false
+   ],
+   [
+    314.8321357,
+    false
+   ],
+   [
+    287.1313197,
+    false
+   ],
+   [
+    257.113287,
+    false
+   ],
+   [
+    297.7357283,
+    false
+   ],
+   [
+    269.7468847,
+    false
+   ],
+   [
+    65.281037,
+    true
+   ],
+   [
+    102.617625,
+    true
+   ],
+   [
+    282.617625,
+    true
+   ]
+  ]
+ },
+ {
+  "name": "Benjamin Franklin",
+  "date": "1706-01-17",
+  "place": "Boston, MA",
+  "role": "Publisher and diplomat",
+  "bio": "https://www.loc.gov/item/today-in-history/january-17",
+  "lat": 42.36,
+  "lon": -71.06,
+  "colonial": true,
+  "leader": false,
+  "note": "Gregorian date. The chart uses local sunrise.",
+  "utc": "1706-01-17T12:10:52Z",
+  "sky": [
+   [
+    275.8026276,
+    false
+   ],
+   [
+    277.3166389,
+    false
+   ],
+   [
+    313.720135,
+    false
+   ],
+   [
+    292.5887772,
+    true
+   ],
+   [
+    255.8486595,
+    false
+   ],
+   [
+    240.7918758,
+    false
+   ],
+   [
+    94.6087741,
+    true
+   ],
+   [
+    23.1540715,
+    false
+   ],
+   [
+    107.1144365,
+    true
+   ],
+   [
+    356.5858406,
+    false
+   ],
+   [
+    120.8801122,
+    true
+   ],
+   [
+    30.6895182,
+    true
+   ],
+   [
+    210.6895182,
+    true
+   ]
+  ]
+ },
+ {
+  "name": "Samuel Adams",
+  "date": "1722-09-27",
+  "place": "Boston, MA",
+  "role": "Massachusetts organizer and revolutionary",
+  "bio": "https://www.nps.gov/people/samuel-adams.htm",
+  "lat": 42.36,
+  "lon": -71.06,
+  "colonial": true,
+  "leader": false,
+  "note": "Gregorian date. The chart uses local sunrise.",
+  "utc": "1722-09-27T10:36:29Z",
+  "sky": [
+   [
+    163.0831992,
+    false
+   ],
+   [
+    163.9539798,
+    false
+   ],
+   [
+    16.7279475,
+    false
+   ],
+   [
+    170.1764722,
+    false
+   ],
+   [
+    206.140426,
+    false
+   ],
+   [
+    171.3221779,
+    false
+   ],
+   [
+    222.1622776,
+    false
+   ],
+   [
+    232.9622856,
+    false
+   ],
+   [
+    183.6475268,
+    false
+   ],
+   [
+    37.0674912,
+    true
+   ],
+   [
+    153.8833641,
+    false
+   ],
+   [
+    67.5990269,
+    true
+   ],
+   [
+    247.5990269,
+    true
+   ]
+  ]
+ },
+ {
+  "name": "Crispus Attucks",
+  "date": "1723",
+  "place": "Framingham, MA",
+  "role": "Sailor of African and Indigenous ancestry killed in the Boston Massacre",
+  "bio": "https://www.nps.gov/people/crispus-attucks.htm",
+  "lat": null,
+  "lon": null,
+  "colonial": true,
+  "leader": true,
+  "note": "Estimated year. Exact birth date unknown."
+ },
+ {
+  "name": "Patrick Henry",
+  "date": "1736-05-29",
+  "place": "Studley, VA",
+  "role": "Virginia orator and governor",
+  "bio": "https://www.loc.gov/item/today-in-history/may-29/",
+  "lat": 37.68,
+  "lon": -77.29,
+  "colonial": true,
+  "leader": false,
+  "note": "Gregorian date. The chart uses local sunrise.",
+  "utc": "1736-05-29T09:49:46Z",
+  "sky": [
+   [
+    46.6865441,
+    false
+   ],
+   [
+    47.9830753,
+    false
+   ],
+   [
+    282.8939172,
+    false
+   ],
+   [
+    57.75783,
+    false
+   ],
+   [
+    25.1258247,
+    false
+   ],
+   [
+    320.3732085,
+    false
+   ],
+   [
+    297.1300361,
+    false
+   ],
+   [
+    41.8599527,
+    false
+   ],
+   [
+    246.2702427,
+    true
+   ],
+   [
+    65.2547188,
+    false
+   ],
+   [
+    185.713324,
+    true
+   ],
+   [
+    163.010335,
+    true
+   ],
+   [
+    343.010335,
+    true
+   ]
+  ]
+ },
+ {
+  "name": "John Hancock",
+  "date": "1737-01-23",
+  "place": "Braintree, MA",
+  "role": "President of the Continental Congress",
+  "bio": "https://www.nps.gov/people/john-hancock.htm",
+  "lat": 42.25,
+  "lon": -71,
+  "colonial": true,
+  "leader": false,
+  "note": "Gregorian date. The chart uses local sunrise.",
+  "utc": "1737-01-23T12:05:59Z",
+  "sky": [
+   [
+    281.8704093,
+    false
+   ],
+   [
+    283.4585092,
+    false
+   ],
+   [
+    193.2817179,
+    false
+   ],
+   [
+    291.59734,
+    false
+   ],
+   [
+    320.343488,
+    false
+   ],
+   [
+    16.5895441,
+    false
+   ],
+   [
+    303.5910611,
+    false
+   ],
+   [
+    44.7295575,
+    true
+   ],
+   [
+    249.7038832,
+    false
+   ],
+   [
+    66.1437862,
+    true
+   ],
+   [
+    190.7411031,
+    false
+   ],
+   [
+    150.3401709,
+    true
+   ],
+   [
+    330.3401709,
+    true
+   ]
+  ]
+ },
+ {
+  "name": "George III",
+  "date": "1738-06-04",
+  "place": "London, England",
+  "role": "British king during the American Revolution",
+  "bio": "https://www.royal.uk/george-iii",
+  "lat": 51.51,
+  "lon": -0.13,
+  "colonial": true,
+  "leader": false,
+  "note": "Gregorian date. The chart uses local sunrise.",
+  "utc": "1738-06-04T03:46:28Z",
+  "sky": [
+   [
+    50.9978171,
+    false
+   ],
+   [
+    52.9870712,
+    false
+   ],
+   [
+    258.2593512,
+    false
+   ],
+   [
+    65.7366357,
+    true
+   ],
+   [
+    68.750601,
+    false
+   ],
+   [
+    346.9039076,
+    false
+   ],
+   [
+    1.797172,
+    false
+   ],
+   [
+    67.1078152,
+    false
+   ],
+   [
+    254.9157024,
+    true
+   ],
+   [
+    69.7243083,
+    false
+   ],
+   [
+    190.9000675,
+    true
+   ],
+   [
+    124.0213983,
+    true
+   ],
+   [
+    304.0213983,
+    true
+   ]
+  ]
+ },
+ {
+  "name": "Olaudah Equiano",
+  "date": "1745",
+  "place": "Disputed · West Africa or South Carolina",
+  "role": "Abolitionist and author",
+  "bio": "https://www.georgiaencyclopedia.org/articles/history-archaeology/olaudah-equiano-in-georgia/",
+  "lat": null,
+  "lon": null,
+  "colonial": true,
+  "leader": false,
+  "note": "Estimated year. Exact birth date unknown."
  }
 ];
