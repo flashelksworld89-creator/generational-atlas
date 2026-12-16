@@ -49,7 +49,8 @@ header,main,footer{max-width:none;width:100%;padding:20px 2vw}.atlas-wrap{overfl
 @media(max-width:740px){.historyEvent{display:flex;flex-direction:column;gap:5px;align-items:start}.historyCard{padding:14px}.historyCard button{white-space:normal;text-align:left}}
 .world{line-height:1.5;min-width:0}.world details{margin:12px 0;color:#b5c3d8}.world summary{cursor:pointer}.world a,.world small{color:#9ebdd6}.world a{color:#8bddd4}.world h3{margin:12px 0;font-size:18px;line-height:1.45}.world button{text-align:left;white-space:normal}.world button.active{background:#30303a;box-shadow:inset 3px 0 #e5be79}.wbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;align-items:end}.wbar label{display:grid;gap:4px;font-size:13px;color:#b3c5d7;max-width:100%;min-width:0}.wbar select{color:#edf2fb;max-width:100%;min-width:0;width:auto}.wlayout{display:grid;grid-template-columns:minmax(240px,30%) minmax(0,1fr);gap:16px}.wbox{background:#161f2d;padding:clamp(12px,2vw,24px);border:1px solid #334257;border-radius:14px;min-width:0}.wlist,.wnear,.wrail,.wcompare{position:relative;display:flex;gap:9px;overflow:auto;padding-bottom:10px;scrollbar-color:#536782 #10151f}.wlist,.wnear{flex-direction:column;max-height:790px}.wnear{max-height:360px}.world button>*{display:block}.wlist button,.wnear button,.wrail button{flex:none}.wlist b,.wflow b{color:#9bd7ca;margin:4px 0}.wrail button{min-width:128px}.wflow button{width:238px}.wflow{align-items:stretch}.wsky{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:6px;margin:14px 0}.wsky div{padding:9px;background:#101724;border-radius:7px}.wsky b{display:block;font-size:14px}.world .wg,.wdetail h3:first-child,.wrail:not(.wflow) b{color:#f3ce89}.world button.wg,.wrail:not(.wflow) button{border-top:3px solid #e3b564}.wcompare .wbox{flex:0 0 min(430px,90%)}.wdetail{margin-top:10px;border-top:1px solid #405069}
 @media(max-width:760px){.wlayout{grid-template-columns:minmax(0,1fr)}.wlist{max-height:250px}.wbar label{flex:1 1 140px}header{flex-wrap:wrap;gap:10px}.tabs{flex-wrap:wrap}}
-.world .wdate{display:block;width:fit-content;font-size:12px;line-height:1.45;padding:3px 8px;border-radius:5px;background:#3b3025;color:#ffdb9e;margin:6px 0}.world .wdate[data-kind="Exact date"]{background:#173855;color:#ade1ff}.world .wdate[data-kind="Historical period"]{background:#323643;color:#d9dfeb}.world .wdate[data-kind="Month range"]{background:#423c22;color:#ffed99}.world .wbar button{max-width:100%;overflow-wrap:anywhere}</style><header><div><h1>◉ Global Generational Atlas</h1><small>Foundation · 15 October 1773 · 17:18:07 UTC · Lahiri sidereal</small></div><div class="row"><button id="export">Export research</button><small id="status">Local storage</small></div></header><main><nav id="nav"></nav><h2 id="heading"></h2><p id="dates" class="muted"></p><div class="tabs" id="tabs"></div><section id="view"></section><section class="panel"><label for="comment">Generational commentary</label><textarea id="comment" placeholder="Record observations and connections..."></textarea></section></main><footer>Symbolic research identifiers are not established biological mechanisms. Calculated returns through 2080 · Mean nodes · UTC. Fixed intervals appear only in the archive.</footer><script src="global-history.js"></script><script>
+.world .wdate{display:block;width:fit-content;font-size:12px;line-height:1.45;padding:3px 8px;border-radius:5px;background:#3b3025;color:#ffdb9e;margin:6px 0}.world .wdate[data-kind="Exact date"]{background:#173855;color:#ade1ff}.world .wdate[data-kind="Historical period"]{background:#323643;color:#d9dfeb}.world .wdate[data-kind="Month range"]{background:#423c22;color:#ffed99}.world .wbar button{max-width:100%;overflow-wrap:anywhere}.zview{line-height:1.5;min-width:0}.zbar,.zcontrols,.ztimes{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}.zbar label{display:grid;gap:6px;color:#b4c6dc;flex:1 1 190px;min-width:0}.zbar select,.zcontrols select{color:#f2f5fb;min-width:0;max-width:100%}.zview h3{font-size:20px;color:var(--tone);margin-bottom:4px}.zcontrols{align-items:center;gap:6px}.zview button:disabled{opacity:.5;cursor:default}.ztrack{display:flex;align-items:center;position:relative;overflow:auto;gap:10px;padding:5px 0 16px;scrollbar-color:#506783 #111923}.ztrack>span{color:var(--tone);font-size:21px}.ztrack button{flex:none;text-align:left;padding:14px;border-top:3px solid #435368}.ztrack button[aria-pressed=true]{border-color:var(--tone);background:#233145}.ztrack strong,.ztimes b,.zinfo button span{display:block}.ztrack strong{font-size:24px;color:var(--tone);margin:4px 0}.zinfo{background:#161f2d;margin:14px 0;padding:18px;border-radius:12px;border:1px solid #334257}.ztimes div{flex:1 1 210px}.zinfo button{display:block;width:100%;margin-top:8px;text-align:left}.zinfo button small{color:var(--tone)}.zinfo button span{margin-top:4px}@media(max-width:520px){.zcontrols select{order:-1;width:100%}.zcontrols button{flex:1}}
+</style><header><div><h1>◉ Global Generational Atlas</h1><small>Foundation · 15 October 1773 · 17:18:07 UTC · Lahiri sidereal</small></div><div class="row"><button id="export">Export research</button><small id="status">Local storage</small></div></header><main><nav id="nav"></nav><h2 id="heading"></h2><p id="dates" class="muted"></p><div class="tabs" id="tabs"></div><section id="view"></section><section class="panel"><label for="comment">Generational commentary</label><textarea id="comment" placeholder="Record observations and connections..."></textarea></section></main><footer>Symbolic research identifiers are not established biological mechanisms. Calculated returns through 2080 · Mean nodes · UTC. Fixed intervals appear only in the archive.</footer><script src="transits.js"></script><script src="global-history.js"></script><script>
 const names=['Liberation','Foundation','Renaissance','Expansion','Ascension','Empowerment','Innovation','Connection','Transformation','Visionary','Integration','Transcendence'];
 const planets=[['♃','Jupiter','Active DNA','Scorpio 23°27′','Jyeshtha · P3','Gemini 2°18′','Mrigashira · P3',66,'Opposition'],['♄','Saturn','Womb','Libra 7°07′','Swati · P1','Aries 27°23′','Krittika · P1',33,'Opposition'],['♅','Uranus','Vagina','Gemini 4°55′','Mrigashira · P4','Virgo 1°07′','Uttara Phalguni · P2',17,'Square'],['♆','Neptune','Spinal Cord','Pisces 13°38′','Uttara Bhadrapada · P4','Aries 23°58′','Bharani · P4',11,'Sextile'],['♇','Pluto','Cellular Structure','Aries 19°26′','Bharani · P2','Taurus 6°21′','Krittika · P3',7,'Conjunction'],['☊','Rahu','Build','Libra 14°05′','Swati · P3','Libra 25°43′','Vishakha · P2',26,'Conjunction'],['☋','Ketu','Birth','Aries 14°05′','Bharani · P1','Aries 25°43′','Bharani · P4',26,'Conjunction']];
 const colors={Aries:'#f08078',Taurus:'#8ac598',Gemini:'#e7c563',Cancer:'#b9cde2',Leo:'#efab62',Virgo:'#b0bd80',Libra:'#e8a4c9',Scorpio:'#d38ba7',Sagittarius:'#bd9bea',Capricorn:'#aeb8c5',Aquarius:'#76d0df',Pisces:'#a1b4f4'};
@@ -71,8 +72,108 @@ let ev=returnEvents[i]||[];ev.forEach((e,j)=>{let id=(i+1)+'.'+(j+2),child=el('d
 expand.onclick=()=>parents.forEach(p=>p.open=true);collapse.onclick=()=>parents.forEach(p=>p.open=false);v.append(el('p','Extended through December 31, 2080 · Lahiri sidereal / mean nodes · every nodal half-cycle, every third marked major; Saturn direct and retrograde crossings. Swiss Ephemeris 2.10.03 Moshier, daily brackets refined to conjunction, UTC rounded to minute. Not independently cross-validated. Historical research is reserved for a later update.','muted'))}
 let pathPlanet=2,pathYear=null,pathOrigin=null;
 function openPaths(j){
- tab='Planetary Timelines';pathPlanet=Math.min(j,5);pathYear=null;pathOrigin=null;render()
+ zodiacView.exact=true;zodiacView.planet=j;tab='Planetary Timelines';pathPlanet=Math.min(j,5);pathYear=null;pathOrigin=null;render()
 }
+const zodiacView={planet:1,sign:9,nak:-1,selected:null,exact:false}
+const zodiacEpoch=Date.UTC(1773,0,1),zodiacStop=(Date.UTC(2081,0,1)-zodiacEpoch)/1000
+function zodiacIntervals(j,s,n){
+ const list=[],data=passages[j]
+ data.forEach(([start,k,direction],i)=>{
+  if(Math.floor(k/9)!==s||n!==-1&&Math.floor(k/4)!==n)return
+  const end=data[i+1]?.[0]??zodiacStop
+  if(list.at(-1)?.end===start)list.at(-1).end=end
+  else list.push({start,end,direction})
+ })
+ return list
+}
+function timelineView(v){
+ const z=zodiacView, signs=Object.keys(colors)
+ const modes=el('div',undefined,'cycleBar')
+ modes.append(action('By zodiac sign',()=>{z.exact=false;render()},!z.exact),
+ action('Exact returns',()=>{pathPlanet=Math.min(z.planet,5);pathYear=pathOrigin=null;z.exact=true;render()},z.exact))
+ v.append(modes)
+ if(z.exact){drawPaths(v);return}
+ const root=el('section',undefined,'zview'),bar=el('div',undefined,'zbar'),body=el('div')
+ v.append(root);root.append(bar,body)
+ function picker(title,key,values){
+  const l=el('label',title),s=el('select')
+  s.setAttribute('aria-label',title);l.append(s);bar.append(l)
+  for(const [i,name] of values)s.add(new Option(name,i))
+  s.value=z[key]
+  s.onchange=()=>{
+   z[key]=+s.value;z.selected=null
+   if(key==='sign'){z.nak=-1;nakOptions()}
+   show()
+  }
+  return s
+ }
+ picker('Planet','planet',planets.map(([symbol,name],i)=>[i,symbol+' '+name]))
+ picker('Zodiac sign','sign',signs.map((name,i)=>[i,name]))
+ const nak=picker('Nakshatra (optional)','nak',[])
+ function nakOptions(){
+  nak.replaceChildren(new Option('All in '+signs[z.sign],-1))
+  for(let n=Math.floor(z.sign*9/4);n<Math.ceil((z.sign+1)*9/4);n++)nak.add(new Option(nakNames[n],n))
+  nak.value=z.nak
+ }
+ const iso=t=>new Date(zodiacEpoch+t*1000).toISOString()
+ const day=t=>iso(t).slice(0,10)
+ const clock=t=>iso(t).slice(0,19).replace('T',' ')+' UTC'
+ const year=t=>+day(t).slice(0,4)
+ const span=r=>year(r.start)===year(r.end-1)?String(year(r.start)):year(r.start)+'–'+year(r.end-1)
+ function show(){
+  body.replaceChildren()
+  const {planet:j,sign:s,nak:n}=z
+  const intervals=zodiacIntervals(j,s,n)
+  const title=planets[j][1]+' in '+signs[s]+(n<0?'':' · '+nakNames[n])
+  const degree=k=>Math.floor(k*10/3)+'°'+String(k*10%3*20).padStart(2,'0')+'′'
+  const lo=n<0?0:Math.max(0,4*n-9*s),hi=n<0?9:Math.min(9,4*n+4-9*s)
+  root.style.setProperty('--tone',colors[signs[s]])
+  body.append(el('h3',title),el('p',degree(lo)+' – '+degree(hi)+' · '+intervals.length+' separate passages · Dates in UTC','muted'))
+  if(!intervals.length){body.append(el('p','No matching passage between 1773 and 2080.'));return}
+  const controls=el('div',undefined,'zcontrols'),track=el('div',undefined,'ztrack'),info=el('div',undefined,'zinfo')
+  const prev=action('← Previous',()=>choose(z.selected-1)),next=action('Next →',()=>choose(z.selected+1)),jump=el('select')
+  jump.setAttribute('aria-label','Jump to passage')
+  jump.onchange=()=>choose(+jump.value)
+  controls.append(prev,jump,next)
+  body.append(controls,track,info,el('p','Each arrow connects consecutive stays in the selected range. A planet can leave and re-enter during the same year. The exact returns tab follows a single reference longitude.','muted'))
+  const buttons=[]
+  intervals.forEach((r,i)=>{
+   const b=action('',()=>choose(i))
+   const dir=!r.start?'Already in range':r.direction<0?(j>=5?'Mean node':'Retrograde entry'):'Direct entry'
+   b.append(el('small',dir),el('strong',span(r)),el('small',day(r.start)+' → '+(r.end===zodiacStop?'2080-12-31':day(r.end))))
+   if(i)track.append(el('span','→'))
+   buttons.push(b);track.append(b);jump.add(new Option((i+1)+' / '+intervals.length+' · '+day(r.start),i))
+  })
+  function choose(i){
+   const r=intervals[i]
+   if(!r)return
+   z.selected=i;jump.value=i;prev.disabled=i===0;next.disabled=i===intervals.length-1
+   buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)))
+   const b=buttons[i]
+   track.scrollLeft=Math.max(0,b.offsetLeft-(track.clientWidth-b.offsetWidth)/2)
+   info.replaceChildren(el('h3',title+' · '+span(r)))
+   const times=el('div',undefined,'ztimes')
+   for(const [label,date] of [[r.start?'Entered':'Coverage starts',r.start],[r.end===zodiacStop?'Coverage ends':'Exited',Math.min(r.end,zodiacStop-1)]]){
+    const c=el('div');c.append(el('small',label),el('b',clock(date)));times.append(c)
+   }
+   info.append(times)
+   const matches=worldEvents.filter(a=>{
+    if(!worldCycles[a[0]])return false
+    const t=(Date.parse(a[0]+'T12:00Z')-zodiacEpoch)/1000
+    return t>=r.start&&t<r.end
+   })
+   info.append(el('p',matches.length?'Atlas milestones during this passage · Noon UTC references':'No dated Atlas milestones in this passage.','muted'))
+   for(const a of matches){
+    const event=worldCycles[a[0]][0],button=action('',()=>{world.selected=a;worldOpen()})
+    button.append(el('small',a[0]+' · '+a[2]+' · '+coord(event,j).join(' · ')),el('span',a[5]))
+    info.append(button)
+   }
+  }
+  choose(z.selected??0)
+ }
+ nakOptions();show()
+}
+
 function drawPaths(v){
  const groups=series[anchor],j=pathPlanet,root=el('section',undefined,'tp'),buttons=el('div',undefined,'tpPlanets');
  const tones=['#ffce76','#7ecaff','#c7a7ff','#74dbbd','#ffa49a','#ffac71'];
@@ -341,7 +442,7 @@ function cycles(v){
 
  choice('cycleOrigin',groups.map(([e],i)=>[i,e[0].slice(0,4)+' · '+(i?'#'+i:'Foundation')+' · '+branchName(i)]),origin,k=>origin=k);
  let lab=el('label'),cb=el('input');cb.type='checkbox';cb.id='opp';cb.checked=opposite;cb.onchange=()=>{opposite=cb.checked;render()};lab.append(cb,'Include opposite nodes');bar.append(lab);
- if(tab==='Planetary Timelines'){bar.remove();$('heading').textContent='Full Timeline';$('dates').textContent='1773–2080 · Lahiri sidereal · UTC';drawPaths(v);return}
+ if(tab==='Planetary Timelines'){bar.remove();$('heading').textContent='Full Timeline';$('dates').textContent='1773–2080 · Lahiri sidereal · UTC';timelineView(v);return}
  if(tab==='Nakshatra connections'){lab.remove();$('heading').textContent=tab;$('dates').textContent=branchName(origin)+' · '+stamp(events[0]);connections(v);return}
  if(tab==='Settings'){lab.remove();$('heading').textContent=tab;$('dates').textContent='Foundation · '+stamp(groups[0][0]);settings(v);return}
  if(tab!=='Return map'){
@@ -378,7 +479,7 @@ function cycles(v){
  natalChart(v);
  let info=el('details');info.append(el('summary','Calculation method and Pluto crossings'),el('p','Swiss Ephemeris · Moshier · geocentric Lahiri sidereal · mean nodes · UTC. Pluto entered Capricorn on 29 Feb 1772 and reversed on 16 Jun. In 1773 it entered on 1 Jan, reversed on 20 Sep and entered again on 15 Oct. Each same-node return starts a new branch. Planetary returns match the branch’s original longitude after a full orbit. Multiple passes can belong to one cycle. Dates are calculated estimates. Only the 1865 archive retains fixed intervals. The October 15 crossing anchors all active charts.'));v.append(info)
 }
-window.addEventListener('hashchange',()=>{if(location.hash==='#world'){worldOpen()}else if(location.hash==='#atlas'){tab='Atlas';render()}else if(['#network','#timeline','#transits'].includes(location.hash)){tab='Planetary Timelines';render()}});
+window.addEventListener('hashchange',()=>{if(location.hash==='#world'){worldOpen()}else if(location.hash==='#atlas'){tab='Atlas';render()}else if(['#network','#timeline','#transits'].includes(location.hash)){zodiacView.exact=false;tab='Planetary Timelines';render()}});
 function render(){ $('nav').replaceChildren();let selector=el('select');selector.setAttribute('aria-label','Select generation');names.forEach((n,i)=>{let o=el('option',String(i+1).padStart(2,'0')+' · '+(state['name-'+i]||n)+' | '+(1865+i*18)+'–'+(1882+i*18));o.value=i;selector.append(o)});selector.value=g;selector.onchange=()=>{g=Number(selector.value);render()};$('nav').append(selector);$('heading').textContent=state['name-'+g]||names[g];$('dates').textContent=(1865+g*18)+'–'+(1882+g*18)+' · 18-year cycle';$('comment').value=state['comment-'+g]||'';$('comment').oninput=e=>save('comment-'+g,e.target.value);$('tabs').replaceChildren();['Return map','World History','Atlas','Generational Lineage','Planetary Timelines','Nakshatra connections','Research','Settings','1865 archive'].forEach(n=>{let b=el('button',n,n===tab?'active':'');b.onclick=()=>{if(n==='Generational Lineage')branchFilter=6;tab=n;render()};$('tabs').append(b)});let v=$('view');v.replaceChildren();$('comment').parentElement.hidden=tab==='World History';if(tab==='World History'){worldView(v);return}
 if(['Return map','Atlas','Generational Lineage','Planetary Timelines','Nakshatra connections','Settings'].includes(tab)){$('nav').replaceChildren();$('heading').textContent='Nodal returns · 1773–2080';$('dates').textContent='Selected origin · '+stamp(series[anchor][origin][0])+' · Each same-node return starts a subgeneration.';cycles(v)}else if(tab==='1865 archive'){
  $('nav').append(action('Atlas',()=>{archiveLine=false;render()},!archiveLine),action('Lineage',()=>{archiveLine=true;render()},archiveLine));
