@@ -18,6 +18,11 @@ function worldView(v){
   w.mode=m;redraw()}
  modes.forEach((m,i)=>nav.append(action(m+(i===4?' ('+w.picks.length+')':''),()=>mode(m),w.mode===m)))
  const idx=modes.indexOf(w.mode)
+ if(idx===1){
+  const subtabs=div(root,'wbar')
+  subtabs.append(action('Events',()=>{w.people=false;redraw()},!w.people),action('People · Presidents & leaders',()=>{w.people=true;redraw()},w.people))
+  if(w.people){peopleView(root);return}
+ }
  function select(p,label,field,choices,all){
   const l=el('label',label),s=el('select');l.append(s);p.append(l)
   if(all)s.add(new Option(all,''))
@@ -147,7 +152,7 @@ function worldView(v){
   chosen?.classList.remove('active');chosen=b;b.classList.add('active');w.selected=r
   panel.replaceChildren();source(panel,r)
   const links=div(panel,'wbar')
-  themes(r).forEach(t=>links.append(action('Trace '+t+' →',()=>{Object.assign(w,{theme:t,mode:modes[1],period:'',region:'',place:'',stage:''});redraw()})))
+  themes(r).forEach(t=>links.append(action('Trace '+t+' →',()=>{Object.assign(w,{theme:t,people:false,mode:modes[1],period:'',region:'',place:'',stage:''});redraw()})))
   const conjunction=worldCycles.conjunctions.filter(e=>year(e[0])===year(r[0]))
   if(conjunction.length)panel.append(el('p','Jupiter–Saturn conjunction in this year · '+conjunction.map(e=>e[0].slice(0,10)+(worldCycles[r[0]]?' ('+separation(e[0],r[0])+' event)':'')).join(' · '),'wg'))
   returns(panel,r)
