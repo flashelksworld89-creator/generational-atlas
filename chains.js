@@ -3,7 +3,18 @@ const chainId=r=>r[10]||r[0]
 const chainStarts=[
  ['Montgomery buses','1956-06-05'],['Virginia slavery laws','1662'],['Empire & independence','1765-03-22'],
  ['Civil War & emancipation','1863-01-01'],['Reconstruction','1868-07-09'],['Voting rights','1965-08-06'],
- ['Segregation in court','1954-05-17'],['NATO expansion','1949-04-04']
+ ['Segregation in court','1954-05-17'],['NATO expansion','1949-04-04'],
+ ["Njinga · Ndongo & Matamba", "1617"],
+ ["Kongo", "1665"],
+ ["Ethiopian Empire", "1636"],
+ ["Morocco", "1664"],
+ ["Asante & Denkyira", "1690"],
+ ["Dahomey", "1724"],
+ ["Zulu Kingdom", "1879-01-22"],
+ ["Spanish crown", "1621"],
+ ["Spain & Equatorial Guinea", "1778"],
+ ["Spanish Florida", "1738"],
+ ["Morisco expulsion", "1609"]
 ]
 const chainLinks=[
  ['1619','1640-07-19','Context','The arrival of captive Africans in Virginia preceded the court’s lifetime sentence for John Punch. The arrival record alone cannot tell us each person’s legal status.'],
@@ -39,7 +50,51 @@ const chainLinks=[
  ['1956-06-05','1956-11-13','Affirmation','The Supreme Court upheld the lower court’s ruling. The boycott continued until the order reached Montgomery.'],
  ['1956-11-13','1956-12-21','Implementation','After the order arrived, the boycott ended and integrated service began.'],
  ['1955-12-05','1956-12-21','Outcome','Black riders returned after more than a year of coordinated protest and a successful legal challenge.'],
- ['1949-04-04','2024-03-07','Expansion','Sweden joined the transatlantic alliance as its 32nd member, up from twelve founding members.']
+ ['1949-04-04','2024-03-07','Expansion','Sweden joined the transatlantic alliance as its 32nd member, up from twelve founding members.'],
+ ["1617", "1622", "Diplomacy", "The king entrusted his sister with direct negotiations over Ndongo’s future."],
+ ["1622", "1623–24", "Succession", "The envoy now claimed authority to rule in her own right."],
+ ["1623–24", "1630–31", "Relocation", "A different political base allowed Njinga to continue governing."],
+ ["1630–31", "1641–48", "Alliance", "Njinga used the rivalry between two European powers to strengthen her position."],
+ ["1641–48", "1657", "Treaty", "Armed resistance and shifting alliances gave way to a negotiated settlement."],
+ ["1657", "1663", "Transition", "The queen’s reign ended six years after the peace agreement."],
+ ["1665", "1684", "Fragmentation", "A disputed succession had become an enduring division of political authority."],
+ ["1684", "1709", "Restoration", "Rival projects for reunification converged on the old capital. Pedro IV’s forces took control there."],
+ ["1636", "1855", "Context", "More than two centuries after Gondar became a royal center, political consolidation became a renewed imperial priority."],
+ ["1855", "1872", "Transition", "After intervening rule, Yohannes IV continued efforts to strengthen imperial authority."],
+ ["1872", "1889", "Succession", "Imperial leadership passed from Yohannes IV to Menelik II."],
+ ["1889", "1896-03-01", "Resistance", "Under Menelik II, Ethiopian forces defended the empire’s independence against Italy."],
+ ["1664", "1672", "Succession", "The dynasty extended its authority to contested stretches of the coast."],
+ ["1672", "1786-06-23", "Diplomacy", "Under a later sultan, Morocco established formal treaty relations with the new American republic."],
+ ["1786-06-23", "1912", "Restriction", "Foreign governments assumed extensive powers while the sultanate continued."],
+ ["1912", "1956-04-07", "Independence", "Spain formally acknowledged Morocco’s authority to conduct its own foreign affairs."],
+ ["1690", "1701", "Transition", "A new center of power emerged as Asante chiefs united under Osei Tutu."],
+ ["1701", "1900", "Resistance", "Two centuries later, leadership in defense of Asante autonomy included the queen mother of Ejisu."],
+ ["1724", "1727", "Expansion", "Conquest extended Dahomey’s political authority to an Atlantic trading port."],
+ ["1727", "1894", "Reversal", "The monarchy lost its independent control of succession under French conquest."],
+ ["1879-01-22", "1879-07-04", "Reversal", "The British reversed their earlier military defeat in the same war, breaking the independent kingdom’s military power."],
+ ["1621", "1640", "Separation", "The Iberian crowns ceased to share a ruler, although war over Portuguese independence continued."],
+ ["1640", "Spain-1665", "Succession", "The Spanish Habsburg line continued after Portugal broke away."],
+ ["Spain-1665", "1700", "Dynastic change", "A dispute over who could inherit Spain’s monarchy drew in other European powers."],
+ ["1700", "1713", "Treaty", "The succession settlement changed control of a strategic port facing North Africa."],
+ ["1713", "1808", "Crisis", "A century after the Bourbon succession, French intervention again put the crown in dispute."],
+ ["1808", "1812-03-19", "Constitution", "The wartime crisis opened a debate over who held sovereign power."],
+ ["1812-03-19", "1931", "Regime change", "After further constitutional changes and restorations, Spain removed the crown from its system of government."],
+ ["1931", "1936", "Conflict", "The elected government faced an armed challenge that divided Spain."],
+ ["1936", "1939", "Regime change", "Military victory ended republican government."],
+ ["1939", "1975", "Restoration", "The monarchy returned as Spain began its transition to democracy."],
+ ["1975", "1978-12-06", "Constitution", "Voters endorsed a constitutional framework limiting the role of the restored crown."],
+ ["1978-12-06", "2014-06-19", "Succession", "The crown passed to the next generation under the 1978 constitution."],
+ ["1778", "1968-10-12", "Independence", "After a long, uneven period of colonial expansion, Spanish administration ended."],
+ ["1968-10-12", "1968-11-12", "Recognition", "Independence was followed one month later by membership in the UN."],
+ ["1738", "Florida-1763-02-10", "Transfer", "The Spanish government that had authorized Fort Mose lost control of Florida."],
+ ["Florida-1763-02-10", "1783", "Restoration", "Spain recovered territories it had ceded to Britain twenty years earlier."],
+ ["1783", "1819-02-22", "Treaty", "Spain agreed to transfer Florida to the United States. Ratification was still required."],
+ ["1819-02-22", "1821", "Implementation", "The negotiated transfer became effective two years after signature."],
+ ["1700", "1713-04-11", "Settlement", "The rival claims to Spain’s crown also shaped peace negotiations between France and Britain."],
+ ["1783", "1898-12-10", "Contrast", "Spain regained Florida in one peace settlement and relinquished its claim to Cuba in a later war."],
+ ["1912", "1968-10-12", "Contrast", "Spain’s protectorate in northern Morocco and its colony in the Gulf of Guinea followed distinct routes to independence."],
+ ["1609", "1614", "Forced migration", "Expulsion began in Valencia and spread across Spain. Many of the displaced families crossed the Mediterranean to North Africa."],
+ ["1614", "1621", "Context", "The expulsions took place under Philip III. His son inherited the Spanish crown seven years after the campaign ended."]
 ]
 let chainFocus=chainStarts[0][1],chainDrafts=[]
 const chainStore='atlas-chain-drafts-v1'
@@ -71,16 +126,16 @@ function chainView(root,redraw,era){
   const keys=options.map(o=>o[0]).filter(k=>connected.has(k))
   for(const k of keys){
    const x=rows.get(k),y=x[0].slice(0,4)
-   const b=action(keys.some(j=>j!==k&&rows.get(j)[0].startsWith(y))?x[0]:y,()=>go(k),k===id)
+   const b=action(x[0].includes('–')||keys.some(j=>j!==k&&rows.get(j)[0].startsWith(y))?x[0]:y,()=>go(k),k===id)
    b.title=x[5];b.setAttribute('aria-label',x[0]+' · '+x[5]);rail.append(b)
   }
   const active=rail.querySelector('.active')
   rail.scrollLeft=active.offsetLeft-rail.clientWidth/2+active.offsetWidth/2
  }
  const grid=box(root,'chainGrid'),before=box(grid,'','section'),focus=box(grid,'wbox','section'),after=box(grid,'','section')
- focus.append(el('small',r[0]+'   /   '+(r[10]?'Private draft':r[2])+'   ·   '+(r[0].length===10?'Atlas '+periodCode(era(r[0])):'Approx. period '+periodCode(era(r[0])))),el('h3',r[5]))
+ focus.append(el('small',r[0]+'   /   '+(worldEvents.includes(r)?r[2]:'Private draft')+'   ·   '+(r[0].length===10?'Atlas '+periodCode(era(r[0])):'Approx. period '+periodCode(era(r[0])))),el('h3',r[5]))
  link(focus,r[6],'Read source')
- if(!r[10])focus.append(action(worldCycles[r[0]]?'View event & planetary returns →':'View historical record →',()=>{world.selected=r;worldOpen();document.querySelector('.world .wlayout .wbox')?.scrollIntoView()}))
+ if(worldEvents.includes(r))focus.append(action(worldCycles[r[0]]?'View event & planetary returns →':'View historical record →',()=>{world.selected=r;worldOpen();document.querySelector('.world .wlayout .wbox')?.scrollIntoView()}))
  else focus.append(el('small','Transit calculations are unavailable for private drafts.'))
  function side(p,i){
   let links=edges.filter(e=>e[1-i]===id).sort((a,b)=>rows.get(a[i])[0].localeCompare(rows.get(b[i])[0]))
